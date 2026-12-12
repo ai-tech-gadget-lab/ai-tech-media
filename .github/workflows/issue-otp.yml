@@ -1,0 +1,44 @@
+name: Issue Admin One-Time Password
+
+on:
+  workflow_dispatch:
+    inputs:
+      master_password:
+        description: 'Master Password'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  issue-otp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Issue new OTP and send email
+        env:
+          MASTER_PASSWORD: ${{ secrets.MASTER_PASSWORD }}
+          INPUT_MASTER_PASSWORD: ${{ github.event.inputs.master_password }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        run: python agent.py --issue-otp
+
+      - name: Commit updated encrypted admin page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add admin_state.enc docs/admin.html
+          git diff --staged --quiet || git commit -m "security: rotate admin one-time password"
+          git push
