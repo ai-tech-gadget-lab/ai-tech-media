@@ -1,4 +1,6 @@
-google-genai
-pydantic
-feedparser
-markdown
+{
+  "frequency": "3_per_day",
+  "topic_request": "日常の勉強や仕事が効率化できるAIツールや、コスパの良いガジェットを中心に、初心者にも分かりやすく解説してください。",
+  "product_count": 10,
+  "product_policy": "メリットだけでなく注意点や向いている人の特徴も正直に書き、1位〜10位まで読者が比較して選びやすいように紹介してください。"
+}
