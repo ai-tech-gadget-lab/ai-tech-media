@@ -624,8 +624,14 @@ def render_article_html(art: dict) -> str:
         </tr>
         """)
 
-  
-        is_physical = p.get('is_physical', True)
+
+        raw_physical = p.get('is_physical', True)
+        name_and_price = f"{p.get('name', '')} {price} {p.get('badge', '')}".lower()
+        non_physical_words = ["サブスク", "プラン", "月額", "年額", "会員", "サービス", "アプリ", "クラウド", "chatgpt", "gemini", "claude", "マネーフォワード"]
+        if any(w in name_and_price for w in non_physical_words):
+            is_physical = False
+        else:
+            is_physical = bool(raw_physical)
         if is_physical:
             btn_html = f"""<div class="btn-row">
               <a class="btn-amazon" href="{amz_url}" target="_blank" rel="nofollow noopener">Amazonで検索</a>
