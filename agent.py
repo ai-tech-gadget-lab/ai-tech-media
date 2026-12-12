@@ -71,10 +71,9 @@ def generate_article(topics: list[dict], past_titles: list[str]) -> ArticleSchem
     """
 
     response = client.models.generate_content(
-        
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
-            model="gemini-3.5-flash-lite",
             response_mime_type="application/json",
             response_schema=ArticleSchema,
             temperature=0.6,
