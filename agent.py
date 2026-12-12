@@ -640,6 +640,22 @@ def render_article_html(art: dict) -> str:
               <a class="btn-amazon" style="background:#2563eb;" href="{site_url}" target="_blank" rel="noopener">🌐 公式サイト・詳細を見る</a>
             </div>"""
 
+        is_physical = p.get('is_physical', True)
+        if is_physical:
+            btn_html = f"""<div class="btn-row">
+              <a class="btn-amazon" href="{amz_url}" target="_blank" rel="nofollow noopener">Amazonで検索</a>
+              <a class="btn-rakuten" href="{rkt_url}" target="_blank" rel="nofollow noopener">楽天市場で検索</a>
+            </div>"""
+        else:
+            raw_url = (p.get('official_url') or '').strip()
+            if raw_url.startswith('http://') or raw_url.startswith('https://'):
+                site_url = html.escape(raw_url)
+            else:
+                site_url = f"https://www.google.com/search?q={urllib.parse.quote(p.get('name', '') + ' 公式')}"
+            btn_html = f"""<div class="btn-row">
+              <a class="btn-amazon" style="background:#2563eb;" href="{site_url}" target="_blank" rel="noopener">🌐 公式サイト・詳細を見る</a>
+            </div>"""
+
         products_cards.append(f"""
         <div class="product-card" id="prod-{idx}">
           <div>
