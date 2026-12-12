@@ -1122,11 +1122,11 @@ jobs:
 
       - name: Generate article and build HTML
         env:
-          GEMINI_API_KEY: ${{{{ secrets.GEMINI_API_KEY }}}}
-          MASTER_PASSWORD: ${{{{ secrets.MASTER_PASSWORD }}}}
-          GMAIL_USER: ${{{{ secrets.GMAIL_USER }}}}
-          GMAIL_APP_PASSWORD: ${{{{ secrets.GMAIL_APP_PASSWORD }}}}
-          ADMIN_EMAIL: ${{{{ secrets.ADMIN_EMAIL }}}}
+          GEMINI_API_KEY: \\${{{{ secrets.GEMINI_API_KEY }}}}
+          MASTER_PASSWORD: \\${{{{ secrets.MASTER_PASSWORD }}}}
+          GMAIL_USER: \\${{{{ secrets.GMAIL_USER }}}}
+          GMAIL_APP_PASSWORD: \\${{{{ secrets.GMAIL_APP_PASSWORD }}}}
+          ADMIN_EMAIL: \\${{{{ secrets.ADMIN_EMAIL }}}}
         run: python agent.py
 
       - name: Commit and push site files
