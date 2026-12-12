@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マルチモーダルAIと常時稼働ツールの進化！日々の勉強・仕事を快適にするおすすめサービス10選 | AI Tech &amp; Gadget Lab</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --espresso: #3c2a21;
+      --brown-sub: #6f5e53;
+      --terracotta: #d97742;
+      --terracotta-dark: #b85d2b;
+      --cream-box: #f5ede1;
+      --border: #e7dccb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.85;
+      color: var(--espresso);
+      background: var(--bg);
+      margin: 0;
+    }
+    header {
+      background: var(--espresso);
+      color: #fffdf9;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      text-decoration: none;
+      color: #fffdf9;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .admin-link {
+      font-size: 0.8rem !important;
+      background: rgba(255,255,255,0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500 !important;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4a3525 0%, #6b4c35 55%, #8c5a3c 100%);
+      color: #fffdf9;
+      padding: 46px 20px;
+      margin-bottom: 28px;
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .hero h1 { font-size: 1.85rem; margin: 12px 0 8px; line-height: 1.35; }
+    .hero p { color: #f3e8d8; margin: 0; font-size: 0.95rem; }
+    .container-wide { max-width: 960px; margin: 0 auto; padding: 0 20px 44px; }
+    .container-article { max-width: 820px; margin: 28px auto; padding: 0 16px 44px; }
+    .section-heading { font-size: 1.2rem; font-weight: 700; margin: 0 0 16px; color: var(--espresso); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(60, 42, 33, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(60, 42, 33, 0.09); }
+    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      background: #fae6d8;
+      color: var(--terracotta-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .tag-sub {
+      display: inline-block;
+      background: #fef3c7;
+      color: #9a5b13;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .meta { color: var(--brown-sub); font-size: 0.82rem; }
+    .card h2 { font-size: 1.12rem; line-height: 1.45; margin: 0 0 10px; border: none; padding: 0; }
+    .card h2 a { text-decoration: none; color: var(--espresso); }
+    .card h2 a:hover { color: var(--terracotta); }
+    .card p { color: var(--brown-sub); font-size: 0.9rem; margin: 0 0 14px; line-height: 1.65; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.82rem;
+      color: var(--brown-sub);
+    }
+    .read-more { font-size: 0.85rem; font-weight: 700; color: var(--terracotta); text-decoration: none; }
+    .article-paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      box-shadow: 0 4px 16px rgba(60, 42, 33, 0.05);
+    }
+    .back-nav { margin-top: 0; font-size: 0.9rem; }
+    .back-nav a { color: var(--brown-sub); text-decoration: none; }
+    .article-paper h1 { font-size: 1.65rem; line-height: 1.4; margin: 10px 0 18px; color: var(--espresso); }
+    .article-paper h2 {
+      font-size: 1.25rem;
+      color: var(--espresso);
+      background: var(--cream-box);
+      border-left: 5px solid var(--terracotta);
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 2.2em;
+    }
+    .takeaways-box {
+      background: #fff8eb;
+      border: 1px solid #f3d9a4;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .takeaways-title { font-weight: 700; color: #9a5b13; font-size: 0.95rem; margin-bottom: 8px; }
+    .takeaways-box ul { margin: 0; padding-left: 20px; }
+    .takeaways-box li { margin-bottom: 4px; font-size: 0.93rem; }
+    .toc-box {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 28px;
+    }
+    .toc-title { font-weight: 700; font-size: 0.92rem; color: var(--espresso); margin-bottom: 8px; }
+    .toc-box ol { margin: 0; padding-left: 20px; }
+    .toc-box li { margin-bottom: 4px; font-size: 0.9rem; }
+    .toc-box a { color: var(--terracotta-dark); text-decoration: none; }
+    .products-section {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+    }
+    .comp-table-wrap { overflow-x: auto; margin: 16px 0 26px; }
+    .comp-table {
+      width: 100%; border-collapse: collapse; font-size: 0.86rem;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .comp-table th { background: var(--espresso); color: #fffdf9; padding: 10px; text-align: left; }
+    .comp-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; }
+    .comp-table a { color: var(--terracotta-dark); font-weight: 700; text-decoration: none; }
+    .product-card {
+      background: #fff9f2;
+      border: 1px solid #ecc9ab;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .product-rank {
+      display: inline-block;
+      background: var(--espresso);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .product-title { font-size: 1.12rem; font-weight: 700; margin: 8px 0 4px; color: var(--espresso); }
+    .product-price { font-size: 0.84rem; color: var(--brown-sub); margin-bottom: 10px; }
+    .product-features { margin: 8px 0 12px; padding-left: 20px; font-size: 0.9rem; }
+    .product-pitch { font-size: 0.92rem; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-amazon {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #e67e22; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .btn-rakuten {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #c0392b; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .engage-box {
+      margin-top: 32px;
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .like-btn {
+      background: #fff;
+      border: 1px solid #e5b89b;
+      color: var(--terracotta-dark);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .like-btn.liked { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .comment-form { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-form input, .comment-form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 0.9rem;
+    }
+    .comment-submit {
+      align-self: flex-start; background: var(--espresso); color: #fff;
+      border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .comment-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--brown-sub);
+      font-size: 0.8rem;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html">☕ AI Tech &amp; Gadget Lab</a>
+      <a href="./admin.html" class="admin-link">🔒 管理者</a>
+    </div>
+  </header>
+  
+  <main class="container-article">
+    <p class="back-nav"><a href="./index.html">← 記事一覧へ戻る</a></p>
+    
+    <article class="article-paper">
+      <div class="card-top">
+        <span class="tag">AI活用</span>
+        <span class="tag-sub">🛍️ おすすめ10選</span>
+        <span class="meta">公開日: 2026-12-12 14:09</span>
+      </div>
+      <h1>マルチモーダルAIと常時稼働ツールの進化！日々の勉強・仕事を快適にするおすすめサービス10選</h1>
+      
+        <div class="takeaways-box">
+          <div class="takeaways-title">💡 この記事でわかること</div>
+          <ul><li>動画や音声を直接理解する最新AIの仕組みが分かる</li><li>日常の業務を自動化する常時稼働ツールの実力が分かる</li><li>自分にぴったりの効率化サービス10選を比較できる</li></ul>
+        </div>
+        
+      
+    <nav class="toc-box">
+      <div class="toc-title">📑 この記事の目次</div>
+      <ol><li><a href="#sec-1">日々の勉強や仕事に追われていませんか？</a></li><li><a href="#sec-2">進化するマルチモーダルAIと常時稼働ツール</a></li><li><a href="#sec-3">失敗しない選び方と活用のポイント</a></li></ol>
+    </nav>
+    <h2 id="sec-1">日々の勉強や仕事に追われていませんか？</h2>
+<p>毎日たくさんの資料や動画に向き合っていると、情報が多すぎて整理しきれなくなったり、作業に時間がかかってしまったりすることはありませんか。「もっと効率よく進められたらいいのに」と感じている方も多いはずです。近年のAI技術の進化はめざましく、私たちの毎日の負担をそっと軽くしてくれる便利なツールが続々と登場しています。</p>
+<h2 id="sec-2">進化するマルチモーダルAIと常時稼働ツール</h2>
+<p>これまでのAIは、文字情報を中心に処理するのが得意でした。しかし最新の技術では、音声のトーンや映像の動きをそのまま直接理解できる「マルチモーダルAI」や、私たちの代わりにバックグラウンドで動き続ける「常時稼働エージェント」が登場しています。これにより、わざわざ細かく文字起こしをしたり指示を出したりしなくても、まるで人間のサポートを受けるかのように自然なやり取りで仕事や勉強を進められるようになりました。</p>
+<h2 id="sec-3">失敗しない選び方と活用のポイント</h2>
+<p>たくさんの便利なツールがある中で大切なのは、「今の自分の困りごとに合っているか」「無理なく使い続けられるか」を選ぶ基準にすることです。まずは無料トライアルや手軽に始められるものから試してみて、自分の生活リズムにしっくり馴染む相棒を見つけてみてください。少しの工夫で、毎日の時間がぐっと豊かになりますよ。</p>
+      
+        <section class="products-section">
+          <h3>🛍️ おすすめアイテム・関連ツール 10選</h3>
+          
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr><th>順位</th><th>アイテム・ツール名</th><th>こんな人におすすめ</th><th>目安価格</th></tr>
+                </thead>
+                <tbody>
+        <tr>
+          <td><strong>👑 第1位</strong></td>
+          <td><a href="#prod-1">OpenAI GPT-4o</a></td>
+          <td>音声や映像を含めた高度な情報処理をスムーズに行いたい方</td>
+          <td>無料プランあり / 月額20ドル〜</td>
+        </tr>
+        
+        <tr>
+          <td><strong>👑 第2位</strong></td>
+          <td><a href="#prod-2">Anthropic Claude 3.5 Sonnet</a></td>
+          <td>長文の読解や自然で温かみのある文章作成を求める方</td>
+          <td>無料プランあり / 月額20ドル〜</td>
+        </tr>
+        
+        <tr>
+          <td><strong>👑 第3位</strong></td>
+          <td><a href="#prod-3">Notion AI</a></td>
+          <td>日々のメモやタスク管理を一箇所で効率化したい方</td>
+          <td>月額10ドル前後〜</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第4位</strong></td>
+          <td><a href="#prod-4">Google Gemini</a></td>
+          <td>Googleサービスと連携してスマートに情報を集めたい方</td>
+          <td>無料プランあり / 月額プランあり</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第5位</strong></td>
+          <td><a href="#prod-5">Perplexity AI</a></td>
+          <td>リサーチや情報収集の時間を大幅に短縮したい方</td>
+          <td>無料プランあり / 月額20ドル</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第6位</strong></td>
+          <td><a href="#prod-6">DeepL 翻訳</a></td>
+          <td>外国語の文献やグローバルなやり取りを自然に訳したい方</td>
+          <td>無料プランあり / プロプランあり</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第7位</strong></td>
+          <td><a href="#prod-7">Grammarly</a></td>
+          <td>英語でのメール作成やライティングを自信を持って行いたい方</td>
+          <td>無料プランあり / プレミアムプランあり</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第8位</strong></td>
+          <td><a href="#prod-8">Cursor</a></td>
+          <td>プログラミングやコード作成を効率化したい初心者から開発者まで</td>
+          <td>無料プランあり / 月額プランあり</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第9位</strong></td>
+          <td><a href="#prod-9">Otter.ai</a></td>
+          <td>会議や講義の記録、ノート取りを自動化したい方</td>
+          <td>無料プランあり / 月額プランあり</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第10位</strong></td>
+          <td><a href="#prod-10">Todoist</a></td>
+          <td>日々のタスクや習慣をすっきりと管理したい方</td>
+          <td>無料プランあり / プロプランあり</td>
+        </tr>
+        </tbody>
+              </table>
+            </div>
+            
+          
+        <div class="product-card" id="prod-1">
+          <div>
+            <span class="product-rank">👑 第1位</span>
+            <span class="product-badge">1位</span>
+          </div>
+          <div class="product-title">OpenAI GPT-4o</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額20ドル〜 ／ おすすめ対象: 音声や映像を含めた高度な情報処理をスムーズに行いたい方</div>
+          <ul class="product-features"><li>テキストだけでなく音声や画像を高精度に同時処理</li><li>直感的な会話を通じてアイデア出しや学習をサポート</li><li>マルチモーダル性能による滑らかなコミュニケーション</li></ul>
+          <div class="product-pitch">日々の勉強や仕事での疑問を音声や画像でそのまま投げかけられる、頼れるオールラウンダーなAIモデルです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=OpenAI ChatGPT" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/OpenAI ChatGPT/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-2">
+          <div>
+            <span class="product-rank">👑 第2位</span>
+            <span class="product-badge">2位</span>
+          </div>
+          <div class="product-title">Anthropic Claude 3.5 Sonnet</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額20ドル〜 ／ おすすめ対象: 長文の読解や自然で温かみのある文章作成を求める方</div>
+          <ul class="product-features"><li>高い文脈理解力による自然で丁寧な文章生成</li><li>大量のPDF資料や専門的なレポートの読み込みが得意</li><li>プログラミングや複雑な思考の整理にも最適</li></ul>
+          <div class="product-pitch">人間のように丁寧で分かりやすい文章を作成してくれるため、毎日の資料作りやメール作成の強い味方になります。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Anthropic Claude" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Anthropic Claude/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-3">
+          <div>
+            <span class="product-rank">👑 第3位</span>
+            <span class="product-badge">3位</span>
+          </div>
+          <div class="product-title">Notion AI</div>
+          <div class="product-price">目安価格帯: 月額10ドル前後〜 ／ おすすめ対象: 日々のメモやタスク管理を一箇所で効率化したい方</div>
+          <ul class="product-features"><li>ノートテイキングとAI機能がシームレスに融合</li><li>議事録の要約やアイデアの壁打ちが瞬時に可能</li><li>個人のスケジュールやプロジェクト管理を強力にサポート</li></ul>
+          <div class="product-pitch">散らばりがちなメモやタスクをすっきりと整理し、AIの力で毎日のワークスペースを快適に整えてくれます。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Notion AI" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Notion AI/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-4">
+          <div>
+            <span class="product-rank">第4位</span>
+            <span class="product-badge">4位</span>
+          </div>
+          <div class="product-title">Google Gemini</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額プランあり ／ おすすめ対象: Googleサービスと連携してスマートに情報を集めたい方</div>
+          <ul class="product-features"><li>Googleドライブやメールとの強力な連携機能</li><li>リアルタイムのウェブ検索と連動した最新情報の提示</li><li>長大な動画やドキュメントも一瞬で把握</li></ul>
+          <div class="product-pitch">日頃からGoogleのサービスを使っている方にとって、毎日の調べ物を何倍もスムーズにしてくれる便利なツールです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Google Gemini" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Google Gemini/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-5">
+          <div>
+            <span class="product-rank">第5位</span>
+            <span class="product-badge">5位</span>
+          </div>
+          <div class="product-title">Perplexity AI</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額20ドル ／ おすすめ対象: リサーチや情報収集の時間を大幅に短縮したい方</div>
+          <ul class="product-features"><li>信頼性の高い情報源を明記しながら回答を生成</li><li>対話形式で知りたい情報を深く掘り下げられる</li><li>最新のニュースや専門的なリサーチに最適</li></ul>
+          <div class="product-pitch">調べ物の手間を劇的に減らし、知りたい情報へまっすぐたどり着かせてくれる次世代の検索エンジンです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Perplexity AI" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Perplexity AI/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-6">
+          <div>
+            <span class="product-rank">第6位</span>
+            <span class="product-badge">6位</span>
+          </div>
+          <div class="product-title">DeepL 翻訳</div>
+          <div class="product-price">目安価格帯: 無料プランあり / プロプランあり ／ おすすめ対象: 外国語の文献やグローバルなやり取りを自然に訳したい方</div>
+          <ul class="product-features"><li>文脈のニュアンスを汲み取った自然な翻訳精度</li><li>PDFやWordファイルごとワンクリックで翻訳</li><li>専門用語にも強いプロフェッショナルな仕上がり</li></ul>
+          <div class="product-pitch">海外の論文やWebサイトを読むときのストレスを優しく解消してくれる、非常に精度の高い翻訳サービスです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=DeepL 翻訳" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/DeepL 翻訳/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-7">
+          <div>
+            <span class="product-rank">第7位</span>
+            <span class="product-badge">7位</span>
+          </div>
+          <div class="product-title">Grammarly</div>
+          <div class="product-price">目安価格帯: 無料プランあり / プレミアムプランあり ／ おすすめ対象: 英語でのメール作成やライティングを自信を持って行いたい方</div>
+          <ul class="product-features"><li>リアルタイムでのスペル・文法チェック</li><li>相手に合わせたトーンや表現の提案機能</li><li>ブラウザや各種アプリでシームレスに動作</li></ul>
+          <div class="product-pitch">英語の文章表現を優しくサポートし、ビジネスや学習でのコミュニケーションをよりスムーズにしてくれます。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Grammarly" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Grammarly/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-8">
+          <div>
+            <span class="product-rank">第8位</span>
+            <span class="product-badge">8位</span>
+          </div>
+          <div class="product-title">Cursor</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額プランあり ／ おすすめ対象: プログラミングやコード作成を効率化したい初心者から開発者まで</div>
+          <ul class="product-features"><li>AIがコードの記述や修正をダイレクトにサポート</li><li>プロジェクト全体を理解したスマートな提案</li><li>親しみやすいインターフェースで初心者にも扱いやすい</li></ul>
+          <div class="product-pitch">プログラミングの学習やちょっとしたツールの自作を、AIと一緒に楽しく進められる次世代のエディタです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Cursor AI editor" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Cursor AI editor/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-9">
+          <div>
+            <span class="product-rank">第9位</span>
+            <span class="product-badge">9位</span>
+          </div>
+          <div class="product-title">Otter.ai</div>
+          <div class="product-price">目安価格帯: 無料プランあり / 月額プランあり ／ おすすめ対象: 会議や講義の記録、ノート取りを自動化したい方</div>
+          <ul class="product-features"><li>高精度な音声の自動文字起こしと要約</li><li>会議中の重要なポイントを自動でハイライト</li><li>後からの見返しや共有が簡単に行える</li></ul>
+          <div class="product-pitch">メモを取ることに気を取られず、目の前の会話や勉強にしっかり集中できるようにしてくれる音声アシスタントです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Otter.ai" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Otter.ai/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        <div class="product-card" id="prod-10">
+          <div>
+            <span class="product-rank">第10位</span>
+            <span class="product-badge">10位</span>
+          </div>
+          <div class="product-title">Todoist</div>
+          <div class="product-price">目安価格帯: 無料プランあり / プロプランあり ／ おすすめ対象: 日々のタスクや習慣をすっきりと管理したい方</div>
+          <ul class="product-features"><li>直感的操作で毎日のやるべきことを簡単リスト化</li><li>自然言語入力によるスムーズな期限設定</li><li>マルチデバイス同期でいつでもどこでも確認可能</li></ul>
+          <div class="product-pitch">頭の中を整理して日々のタスクをすっきりと片付け、心にゆとりを持たせてくれるシンプルなタスク管理アプリです。</div>
+          <div class="btn-row">
+            <a class="btn-amazon" href="https://www.amazon.co.jp/s?k=Todoist" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
+            <a class="btn-rakuten" href="https://search.rakuten.co.jp/search/mall/Todoist/" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
+          </div>
+        </div>
+        
+        </section>
+        
+      
+    <section class="engage-box" data-slug="multimodal-ai-and-constant-tools-10">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <button id="likeBtn" class="like-btn" onclick="toggleLike()">❤️ いいね！ <span id="likeCount">0</span></button>
+        <span class="meta">👁️ 閲覧数: <strong id="viewCount">1</strong>回</span>
+      </div>
+      <div class="comment-form">
+        <strong style="font-size:0.95rem;margin-top:8px;">💬 読者コメントを投稿する</strong>
+        <input type="text" id="cName" placeholder="お名前（省略時は「通りすがりの読者」）">
+        <textarea id="cBody" rows="2" placeholder="記事の感想や質問を書いてみましょう"></textarea>
+        <button class="comment-submit" onclick="addComment()">コメントを送信</button>
+      </div>
+      <div id="commentList"></div>
+    </section>
+    <script>
+      const SLUG = "multimodal-ai-and-constant-tools-10";
+      const KEY = "media_stats_" + SLUG;
+      function getStats() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY)) || { views: 0, likes: 0, liked: false, comments: [] };
+        } catch(e) { return { views: 0, likes: 0, liked: false, comments: [] }; }
+      }
+      function saveStats(st) { localStorage.setItem(KEY, JSON.stringify(st)); }
+      function renderStats() {
+        const st = getStats();
+        document.getElementById("viewCount").textContent = st.views;
+        document.getElementById("likeCount").textContent = st.likes;
+        const btn = document.getElementById("likeBtn");
+        btn.classList.toggle("liked", !!st.liked);
+        const list = document.getElementById("commentList");
+        list.innerHTML = (st.comments || []).map(c =>
+          `<div class="comment-item"><strong>${c.name}</strong> <span class="meta">(${c.time})</span><br>${c.text}</div>`
+        ).join("");
+      }
+      function toggleLike() {
+        const st = getStats();
+        st.liked = !st.liked;
+        st.likes = Math.max(0, (st.likes || 0) + (st.liked ? 1 : -1));
+        saveStats(st);
+        renderStats();
+      }
+      function addComment() {
+        const bodyEl = document.getElementById("cBody");
+        const text = bodyEl.value.trim();
+        if (!text) return;
+        const name = document.getElementById("cName").value.trim() || "通りすがりの読者";
+        const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+        const st = getStats();
+        st.comments.unshift({ name: esc(name), text: esc(text), time: new Date().toLocaleDateString("ja-JP") });
+        bodyEl.value = "";
+        saveStats(st);
+        renderStats();
+      }
+      (function init() {
+        const st = getStats();
+        st.views = (st.views || 0) + 1;
+        saveStats(st);
+        renderStats();
+      })();
+    </script>
+    
+    </article>
+    
+  </main>
+  <footer><p>※本サイトはAIを活用して最新情報を整理・発信しています。記事内にはプロモーションリンクが含まれる場合があります。</p></footer>
+</body>
+</html>
