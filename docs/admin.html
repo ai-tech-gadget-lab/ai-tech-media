@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>管理者ダッシュボード | AI Tech &amp; Gadget Lab</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #2b1e16;
+      color: #fdf8f2;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 36px auto;
+    }
+    .login-card {
+      background: #3c2a21;
+      border: 1px solid #5c4336;
+      border-radius: 16px;
+      padding: 26px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #6b4e3d;
+      background: #241811;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    button {
+      padding: 11px 18px;
+      background: #d97742;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.run-btn { background: #15803d; }
+    .err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; display: none; }
+    .ok-msg { color: #86efac; font-size: 0.88rem; margin-top: 10px; display: none; }
+    #dashboard { display: none; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #5c4336;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: #3c2a21;
+      border: 1px solid #5c4336;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #d97742;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+    .trend-box {
+      background: #241811;
+      border-left: 3px solid #f59e0b;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .src-list { margin: 8px 0 0; padding-left: 18px; }
+    .src-list li { margin-bottom: 6px; font-size: 0.9rem; }
+    a { color: #fdba74; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .trend-col {
+      background: #241811;
+      border: 1px solid #5c4336;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .trend-col h4 { margin: 0 0 8px; color: #fcd34d; font-size: 0.92rem; }
+    .trend-col ul { margin: 0; padding-left: 16px; font-size: 0.85rem; }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #241811;
+      font-size: 0.9rem;
+      display: none;
+    }
+    label { font-size: 0.88rem; font-weight: bold; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">☕ AI Tech &amp; Gadget Lab 管理室</h2>
+      <a href="./index.html">← 公開サイトへ戻る</a>
+    </div>
+
+    <div id="loginBox" class="auth-grid">
+      <div class="login-card">
+        <span class="badge">STEP 1</span>
+        <h3 style="margin:10px 0 6px;">📩 使い捨てパスワードを発行</h3>
+        <p style="color:#d6c5b3;font-size:0.86rem;">
+          固定の「発行用マスターパスワード」を入力すると、新しい16桁パスワードを生成して管理者メールへ送信します。
+        </p>
+        <label>🔑 GitHub Fine-grained Token（ブラウザ保存用）</label>
+        <input type="password" id="loginGhToken" placeholder="github_pat_...">
+        <label>🛡️ 発行用マスターパスワード（固定）</label>
+        <input type="password" id="masterPwInput" placeholder="MASTER_PASSWORD">
+        <button style="width:100%;" onclick="requestOtpEmail()">📩 新しいパスワードを発行してメール送信</button>
+        <div id="otpSendOk" class="ok-msg"></div>
+        <div id="otpSendErr" class="err"></div>
+      </div>
+
+      <div class="login-card">
+        <span class="badge">STEP 2</span>
+        <h3 style="margin:10px 0 6px;">🔓 メールに届いたパスワードで入室</h3>
+        <p style="color:#d6c5b3;font-size:0.86rem;">
+          管理者メールに届いた16桁のワンタイムパスワードを入力してダッシュボードを復号します。
+        </p>
+        <label>✉️ ワンタイムパスワード（16桁）</label>
+        <input type="password" id="pwInput" placeholder="メールに届いた16桁を入力">
+        <button class="run-btn" style="width:100%;" onclick="unlock()">🔓 ダッシュボードへログイン</button>
+        <div id="errMsg" class="err">パスワードが違います（再発行した場合は1〜2分後に画面を更新してください）</div>
+      </div>
+    </div>
+
+    <div id="dashboard">
+      <div class="top-bar">
+        <div>
+          <h1 style="margin:0;font-size:1.4rem;">☕ 編集長オーダー＆トレンド分析室</h1>
+          <div id="metaInfo" style="color:#d6c5b3;font-size:0.85rem;margin-top:4px;"></div>
+        </div>
+        <a href="./index.html">← 公開サイトへ</a>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0;font-size:1.12rem;">🎛️ AIへの記事リクエスト・更新頻度の直接変更</h2>
+        <label>🔑 GitHub Fine-grained Token（ブラウザ保存用）</label>
+        <input type="password" id="ghToken" placeholder="github_pat_...">
+
+        <label>⏰ 自動更新の頻度</label>
+        <select id="cfgFreq">
+          <option value="3_per_day">1日3回（朝 8:00 / 昼 12:30 / 夜 20:00）</option>
+          <option value="2_per_day">1日2回（朝 8:00 / 夜 20:00）</option>
+          <option value="1_per_day">1日1回（朝 8:00 のみ）</option>
+          <option value="paused">自動更新を一時停止（手動のみ）</option>
+        </select>
+
+        <label>✍️ 書いてほしい記事のテーマ・方向性リクエスト</label>
+        <textarea id="cfgTopic" rows="3"></textarea>
+
+        <label>🛍️ 1記事あたりの紹介商品数</label>
+        <select id="cfgProdCount">
+          <option value="10">10個（徹底比較・おすすめ10選）</option>
+          <option value="5">5個（厳選ベスト5）</option>
+          <option value="3">3個（コンパクト3選）</option>
+          <option value="1">1個（一点集中ピックアップ）</option>
+        </select>
+
+        <label>📌 おすすめ商品の書き方・選定ポリシー</label>
+        <textarea id="cfgProdPolicy" rows="2"></textarea>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button onclick="saveRemoteConfig(false)">💾 リクエストを保存する</button>
+          <button class="run-btn" onclick="saveRemoteConfig(true)">⚡ 保存して今すぐ1本記事を生成</button>
+        </div>
+        <div id="apiStatus" class="status-msg"></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0;font-size:1.1rem;">🌐 最新実行時に取得した世の中のトレンド・ニュース材料</h2>
+        <div id="trendContainer" class="trend-grid"></div>
+      </div>
+
+      <h2 style="font-size:1.15rem;">📝 公開記事ごとの参考元・AI選定理由ログ</h2>
+      <div id="articlesContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const ENC = {"salt": "1InuwW0KnRXwy718oyJWJw==", "iv": "aheNi+lDaGwjpN8+", "ct": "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"};
+    const OWNER = "ai-tech-gadget-lab";
+    const REPO = "ai-tech-media";
+
+    document.getElementById("loginGhToken").value = localStorage.getItem("gh_admin_pat") || "";
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function requestOtpEmail() {
+      const okEl = document.getElementById("otpSendOk");
+      const errEl = document.getElementById("otpSendErr");
+      okEl.style.display = "none";
+      errEl.style.display = "none";
+
+      const token = document.getElementById("loginGhToken").value.trim();
+      const masterPw = document.getElementById("masterPwInput").value.trim();
+      if (!token || !masterPw) {
+        errEl.textContent = "GitHubトークンとマスターパスワードの両方を入力してください。";
+        errEl.style.display = "block";
+        return;
+      }
+      localStorage.setItem("gh_admin_pat", token);
+
+      try {
+        const dispUrl = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/issue-otp.yml/dispatches`;
+        const res = await fetch(dispUrl, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ ref: "main", inputs: { master_password: masterPw } })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        okEl.textContent = "✅ パスワード発行リクエストを送信しました！約1分後にGmailへ16桁のパスワードが届いたら、このページを再読み込み（↻）して右側からログインしてください。";
+        okEl.style.display = "block";
+      } catch (e) {
+        errEl.textContent = "❌ 送信エラー: " + e.message;
+        errEl.style.display = "block";
+      }
+    }
+
+    async function unlock() {
+      const pw = document.getElementById("pwInput").value.trim();
+      const errEl = document.getElementById("errMsg");
+      errEl.style.display = "none";
+      try {
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]
+        );
+        const key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64ToBytes(ENC.salt), iterations: 120000, hash: "SHA-256" },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const decrypted = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(ENC.iv) },
+          key,
+          b64ToBytes(ENC.ct)
+        );
+        const data = JSON.parse(new TextDecoder().decode(decrypted));
+        renderDashboard(data);
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+      } catch (e) {
+        errEl.style.display = "block";
+      }
+    }
+
+    document.getElementById("pwInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlock();
+    });
+
+    function renderDashboard(data) {
+      document.getElementById("metaInfo").textContent =
+        `最終更新: ${data.updated_at} / 総記事数: ${data.total_articles}本`;
+
+      document.getElementById("ghToken").value = localStorage.getItem("gh_admin_pat") || "";
+      const cfg = data.config || {};
+      if (cfg.frequency) document.getElementById("cfgFreq").value = cfg.frequency;
+      if (cfg.topic_request) document.getElementById("cfgTopic").value = cfg.topic_request;
+      if (cfg.product_count) document.getElementById("cfgProdCount").value = String(cfg.product_count);
+      if (cfg.product_policy) document.getElementById("cfgProdPolicy").value = cfg.product_policy;
+
+      const trendEl = document.getElementById("trendContainer");
+      trendEl.innerHTML = "";
+      for (const [srcName, items] of Object.entries(data.latest_trends || {})) {
+        const lis = (items || []).map(it =>
+          `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></li>`
+        ).join("");
+        trendEl.innerHTML += `<div class="trend-col"><h4>${esc(srcName)}</h4><ul>${lis || "<li>取得なし</li>"}</ul></div>`;
+      }
+
+      const artEl = document.getElementById("articlesContainer");
+      artEl.innerHTML = "";
+      for (const art of (data.articles || [])) {
+        const refs = (art.referenced_sources || []).map(r =>
+          `<li><strong>[${esc(r.source_name)}]</strong> <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></li>`
+        ).join("");
+        artEl.innerHTML += `
+          <div class="panel">
+            <div><span class="badge">${esc(art.category || "記事")}</span> <span style="color:#d6c5b3;font-size:0.85rem;margin-left:8px;">${esc(art.date)}</span></div>
+            <h3 style="margin:10px 0 8px;"><a href="./${esc(art.slug)}.html" target="_blank">${esc(art.title)}</a></h3>
+            <div class="trend-box"><strong>💡 世の中の関心・選定理由：</strong><br>${esc(art.trend_analysis || "記録なし")}</div>
+            <div style="font-size:0.9rem;color:#fde68a;margin-top:10px;"><strong>🔗 参考にした元情報・トレンド：</strong></div>
+            <ul class="src-list">${refs || "<li style='color:#9c8878;'>記録なし</li>"}</ul>
+          </div>
+        `;
+      }
+    }
+
+    function buildWorkflowYaml(freq) {
+      let sched = "";
+      if (freq === "3_per_day") {
+        sched = "  schedule:\n    - cron: '0 23 * * *'\n    - cron: '30 3 * * *'\n    - cron: '0 11 * * *'\n";
+      } else if (freq === "2_per_day") {
+        sched = "  schedule:\n    - cron: '0 23 * * *'\n    - cron: '0 11 * * *'\n";
+      } else if (freq === "1_per_day") {
+        sched = "  schedule:\n    - cron: '0 23 * * *'\n";
+      }
+      return `name: Auto Generate & Publish Media
+
+on:
+${sched}  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate article and build HTML
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MASTER_PASSWORD: ${{ secrets.MASTER_PASSWORD }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        run: python agent.py
+
+      - name: Commit and push site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add memory.json config.json admin_state.enc content/ docs/
+          git diff --staged --quiet || git commit -m "feat: publish new AI generated article"
+          git push
+`;
+    }
+
+    async function upsertGitHubFile(token, path, contentStr, message) {
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      let sha = undefined;
+      const getRes = await fetch(url, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+      const body = { message, content: utf8ToB64(contentStr) };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const err = await putRes.text();
+        throw new Error(`${path} の更新失敗: ${err}`);
+      }
+    }
+
+    async function saveRemoteConfig(triggerNow) {
+      const statusEl = document.getElementById("apiStatus");
+      statusEl.style.display = "block";
+      const token = document.getElementById("ghToken").value.trim();
+      if (!token) {
+        statusEl.textContent = "⚠️ 先にGitHub Fine-grained Tokenを入力してください。";
+        return;
+      }
+      localStorage.setItem("gh_admin_pat", token);
+
+      const newConfig = {
+        frequency: document.getElementById("cfgFreq").value,
+        topic_request: document.getElementById("cfgTopic").value.trim(),
+        product_count: parseInt(document.getElementById("cfgProdCount").value, 10),
+        product_policy: document.getElementById("cfgProdPolicy").value.trim()
+      };
+
+      try {
+        statusEl.textContent = "⏳ GitHubの設定ファイルとスケジュールを更新中...";
+        await upsertGitHubFile(
+          token,
+          "config.json",
+          JSON.stringify(newConfig, null, 2),
+          "chore: update editorial config from admin dashboard"
+        );
+        await upsertGitHubFile(
+          token,
+          ".github/workflows/deploy.yml",
+          buildWorkflowYaml(newConfig.frequency),
+          "chore: update schedule frequency from admin dashboard"
+        );
+
+        if (triggerNow) {
+          statusEl.textContent = "⏳ 新しい指示でAI記事の生成を開始しています...";
+          const dispUrl = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/deploy.yml/dispatches`;
+          const dispRes = await fetch(dispUrl, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ ref: "main" })
+          });
+          if (!dispRes.ok) throw new Error("ワークフロー起動失敗: " + await dispRes.text());
+          statusEl.textContent = "✅ 設定を保存し、今すぐ記事生成をスタートしました！約1〜2分後に公開サイトへ反映されます。";
+        } else {
+          statusEl.textContent = "✅ 設定と更新頻度をGitHubへ保存しました！次回の自動実行から反映されます。";
+        }
+      } catch (e) {
+        statusEl.textContent = "❌ エラー: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
