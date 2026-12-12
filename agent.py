@@ -26,7 +26,14 @@ REPO_NAME = "ai-tech-media"
 SOURCES = {
     "ITmedia 最新ニュース": "https://www.itmedia.co.jp/news/rss/2.0/news_bursts.xml",
     "Googleトレンド 急上昇ワード(日本)": "https://trends.google.co.jp/trending/rss?geo=JP",
-    "はてなブックマーク IT人気トレンド": "https://b.hatena.ne.jp/hotentry/it.rss",
+    "はてなブックマーク 総合人気": "https://b.hatena.ne.jp/hotentry.rss",
+    "NHK 主要ニュース": "https://www.nhk.or.jp/rss/news/cat0.xml",
+    "NHK 科学・文化": "https://www.nhk.or.jp/rss/news/cat3.xml",
+    "NHK ビジネス・経済": "https://www.nhk.or.jp/rss/news/cat5.xml",
+    "BBC News 世界トップ": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "BBC News テクノロジー": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "The Verge 海外テック": "https://www.theverge.com/rss/index.xml",
+    "Hacker News 海外エンジニア注目": "https://hnrss.org/frontpage",
 }
 
 AMAZON_SEARCH_BASE = "https://www.amazon.co.jp/s?k="
@@ -43,6 +50,8 @@ class SourceRef(BaseModel):
 class ProductItem(BaseModel):
     name: str
     badge: str
+    is_physical: bool = True
+    official_url: str = ""
     target_user: str
     price_guide: str
     features: list[str]
@@ -213,10 +222,10 @@ def generate_article(
 
     【厳守ルール】
     - 過去に作成した以下の記事とテーマが重複しないこと: {past_titles[-40:]}
-    - categoryは「AI活用」「ガジェット」「効率化ツール」「最新テック」のいずれか1つを選ぶこと
+    - categoryは「AI活用」「ガジェット」「効率化ツール」「最新テック」「ライフハック」「世界・ビジネス」「学び・知識」のいずれか1つを選ぶこと
     - takeawaysは「この記事でわかること」として3つの簡潔な箇条書き（各35文字以内）にすること
-    - body_markdownは「導入（読者の悩み・背景）→ 技術・トレンドの分かりやすい解説 → 失敗しない選び方・活用のポイント」の構成で、見出しには ## を使うこと（# は使わない）
-    - productsには、記事のテーマに関連する実在の製品ジャンル・定番モデル・ツールを {product_count} 個入れること（各商品のfeaturesは2〜3個の簡潔な箇条書きにすること）
+    - body_markdownは「導入（読者の悩み・背景）→ 技術・トレンドの分かりやすい解説 → 失敗しない選び方・活用のポイント」の構成で、見出しには ## と ### を使うこと
+    - productsには、記事のテーマに関連する製品・サービス・ツールを {product_count} 個入れること（Amazonや楽天市場で買える実物の商品・家電・書籍なら is_physical=true にし、AIの有料プラン・サブスク・Webサービス・アプリなど実物がない無形サービスは必ず is_physical=false にして official_url に公式サイトのURLを入れること。各商品のfeaturesは2〜3個にすること）
     - slugは必ず半角英小文字とハイフンのみで構成すること
     - trend_analysisには「世の中の人が今何を求めていて、なぜこのテーマ・商品を選んだか」を120〜200文字でまとめること
     - referenced_sourcesには、実際に参考にした項目（2〜4件）を、与えられたデータの source_name / title / url を正確にそのまま転記して入れること（架空のURLは禁止）
@@ -615,6 +624,22 @@ def render_article_html(art: dict) -> str:
         </tr>
         """)
 
+                is_physical = p.get('is_physical', True)
+        if is_physical:
+            btn_html = f"""<div class="btn-row">
+              <a class="btn-amazon" href="{amz_url}" target="_blank" rel="nofollow noopener">Amazonで検索</a>
+              <a class="btn-rakuten" href="{rkt_url}" target="_blank" rel="nofollow noopener">楽天市場で検索</a>
+            </div>"""
+        else:
+            raw_url = (p.get('official_url') or '').strip()
+            if raw_url.startswith('http://') or raw_url.startswith('https://'):
+                site_url = html.escape(raw_url)
+            else:
+                site_url = f"https://www.google.com/search?q={urllib.parse.quote(p.get('name', '') + ' 公式')}"
+            btn_html = f"""<div class="btn-row">
+              <a class="btn-amazon" style="background:#2563eb;" href="{site_url}" target="_blank" rel="noopener">🌐 公式サイト・詳細を見る</a>
+            </div>"""
+
         products_cards.append(f"""
         <div class="product-card" id="prod-{idx}">
           <div>
@@ -622,13 +647,10 @@ def render_article_html(art: dict) -> str:
             <span class="product-badge">{html.escape(p.get('badge', 'おすすめ'))}</span>
           </div>
           <div class="product-title">{html.escape(p.get('name', ''))}</div>
-          <div class="product-price">目安価格帯: {html.escape(price)} ／ おすすめ対象: {html.escape(target)}</div>
+          <div class="product-price">目安価格帯: {html.escape(price)} / おすすめ対象: {html.escape(target)}</div>
           <ul class="product-features">{feats}</ul>
           <div class="product-pitch">{html.escape(p.get('pitch', ''))}</div>
-          <div class="btn-row">
-            <a class="btn-amazon" href="{amz_url}" target="_blank" rel="nofollow noopener">Amazonで詳細を見る →</a>
-            <a class="btn-rakuten" href="{rkt_url}" target="_blank" rel="nofollow noopener">楽天市場で探す →</a>
-          </div>
+          {btn_html}
         </div>
         """)
 
