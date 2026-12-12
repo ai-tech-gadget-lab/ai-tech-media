@@ -35,6 +35,13 @@ SOURCES = {
     "BBC News テクノロジー": "https://feeds.bbci.co.uk/news/technology/rss.xml",
     "The Verge 海外テック": "https://www.theverge.com/rss/index.xml",
     "Hacker News 海外エンジニア注目": "https://hnrss.org/frontpage",
+    "NHK 経済ニュース": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+    "Yahoo!ニュース 経済主要": "https://news.yahoo.co.jp/rss/topics/business.xml",
+    "Yahoo!ニュース 経済総合": "https://news.yahoo.co.jp/rss/categories/business.xml",
+    "東洋経済オンライン": "https://toyokeizai.net/list/feed/rss",
+    "ITmedia ビジネスオンライン": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
+    "Business Insider 海外ビジネス": "https://feeds.businessinsider.com/custom/all",
+    "The Economist 世界経済": "https://www.economist.com/latest/rss.xml",
 }
 
 AMAZON_SEARCH_BASE = "https://www.amazon.co.jp/s?k="
@@ -51,6 +58,7 @@ class SourceRef(BaseModel):
 class ProductItem(BaseModel):
     name: str
     badge: str
+    item_type: str = "product"
     is_physical: bool = True
     official_url: str = ""
     target_user: str
@@ -209,8 +217,23 @@ def generate_article(
 ) -> ArticleSchema:
     client = genai.Client()
     topic_request = config.get("topic_request", "最新AIツールやガジェットを分かりやすく解説してください。")
-    product_count = max(1, min(10, int(config.get("product_count", 10))))
+    raw_count = config.get("product_count", -1)
+    if str(raw_count) == "auto" or int(raw_count) < 0:
+        product_count = -1
+    else:
+        product_count = max(0, min(10, int(raw_count)))
+
     product_policy = config.get("product_policy", "メリットと注意点を分かりやすく整理してください。")
+
+    if product_count == 0:
+        product_order_text = "- 記事内で紹介するおすすめ商品の数: 0個（今回は商品・サービスの紹介やランキングは一切行わず、純粋なニュース解説・コラム記事として執筆すること）"
+        product_rule_text = "- productsは必ず空のリスト [] にすること（商品・サービスは1つも入れないこと）"
+    elif product_count == -1:
+        product_order_text = "- 記事内で紹介するおすすめ商品・注目企業の数: 記事のテーマやニュース内容に合わせてAIが自動判断すること（ガジェット・AIツール・効率化なら3〜5個の商品/サービス、経済・株式・企業特集なら3〜5社の注目企業・銘柄を紹介し、純粋な社会ニュースやコラムなど紹介が不自然なテーマなら0個にして紹介しないこと）"
+        product_rule_text = "- productsは、記事のテーマに合う場合のみ3〜5個入れ、不要な場合は空のリスト [] にすること。種別に応じて item_type を必ず設定すること：①実物の商品・家電・書籍なら item_type='product', is_physical=true ②AI有料プラン・サブスク・アプリなど無形サービスなら item_type='service', is_physical=false ③注目企業・おすすめ銘柄なら item_type='stock', is_physical=false とし、nameには『企業名（証券コード）』、price_guideには『市場区分・注目テーマ（※具体的な株価数値は書かないこと）』を入れ、その時の経済状況・市場の注目度・社会貢献度（ESG・環境や社会課題解決への取り組み）の3点を踏まえて選定すること。official_urlには公式サイトやIRページのURLを入れること"
+    else:
+        product_order_text = f"- 記事内で紹介するおすすめ商品・注目企業の数: 必ず {product_count} 個作成すること（1位から順にランキング・比較しやすい構成にする）"
+        product_rule_text = f"- productsには、記事のテーマに関連する製品・サービス・注目企業を {product_count} 個入れること。種別に応じて item_type を必ず設定すること：①実物の商品・家電・書籍なら item_type='product', is_physical=true ②AI有料プラン・サブスク・アプリなど無形サービスなら item_type='service', is_physical=false ③注目企業・おすすめ銘柄なら item_type='stock', is_physical=false とし、nameには『企業名（証券コード）』、price_guideには『市場区分・注目テーマ（※具体的な株価数値は書かないこと）』を入れ、その時の経済状況・市場の注目度・社会貢献度（ESG・環境や社会課題解決への取り組み）の3点を踏まえて選定すること。official_urlには公式サイトやIRページのURLを入れること"
 
     prompt = f"""
     あなたは温かみのある語り口で読者に寄り添う専門Webメディアの編集長兼トレンドアナリストです。
@@ -218,15 +241,15 @@ def generate_article(
 
     【編集長（サイト管理者）からの特別オーダー・最優先事項】
     - 記事テーマ・書き方のリクエスト: {topic_request}
-    - 記事内で紹介するおすすめ商品の数: 必ず {product_count} 個作成すること（1位から順にランキング・比較しやすい構成にする）
+    {product_order_text}
     - 商品紹介の方針: {product_policy}
 
     【厳守ルール】
     - 過去に作成した以下の記事とテーマが重複しないこと: {past_titles[-40:]}
-    - categoryは「AI活用」「ガジェット」「効率化ツール」「最新テック」「ライフハック」「世界・ビジネス」「学び・知識」のいずれか1つを選ぶこと
+    - categoryは「AI活用」「ガジェット」「効率化ツール」「最新テック」「経済・注目企業」「ライフハック」「世界・ビジネス」「学び・知識」のいずれか1つを選ぶこと
     - takeawaysは「この記事でわかること」として3つの簡潔な箇条書き（各35文字以内）にすること
     - body_markdownは「導入（読者の悩み・背景）→ 技術・トレンドの分かりやすい解説 → 失敗しない選び方・活用のポイント」の構成で、見出しには ## と ### を使うこと
-    - productsには、記事のテーマに関連する製品・サービス・ツールを {product_count} 個入れること（Amazonや楽天市場で買える実物の商品・家電・書籍なら is_physical=true にし、AIの有料プラン・サブスク・Webサービス・アプリなど実物がない無形サービスは必ず is_physical=false にして official_url に公式サイトのURLを入れること。各商品のfeaturesは2〜3個にすること）
+    {product_rule_text}
     - slugは必ず半角英小文字とハイフンのみで構成すること
     - trend_analysisには「世の中の人が今何を求めていて、なぜこのテーマ・商品を選んだか」を120〜200文字でまとめること
     - referenced_sourcesには、実際に参考にした項目（2〜4件）を、与えられたデータの source_name / title / url を正確にそのまま転記して入れること（架空のURLは禁止）
@@ -626,24 +649,41 @@ def render_article_html(art: dict) -> str:
         """)
 
 
+        item_type = (p.get('item_type') or 'product').strip().lower()
         raw_physical = p.get('is_physical', True)
         name_and_price = f"{p.get('name', '')} {price} {p.get('badge', '')}".lower()
         non_physical_words = ["サブスク", "プラン", "月額", "年額", "会員", "サービス", "アプリ", "クラウド", "chatgpt", "gemini", "claude", "マネーフォワード"]
-        if any(w in name_and_price for w in non_physical_words):
+        stock_words = ["証券", "東証", "プライム", "グロース", "スタンダード", "nasdaq", "nyse", "銘柄", "株式", "ホールディングス", "hd"]
+
+        if item_type == "stock" or any(w in name_and_price for w in stock_words):
+            item_type = "stock"
+            is_physical = False
+        elif any(w in name_and_price for w in non_physical_words):
             is_physical = False
         else:
             is_physical = bool(raw_physical)
-        if is_physical:
+
+        raw_url = (p.get('official_url') or '').strip()
+        if raw_url.startswith('http://') or raw_url.startswith('https://'):
+            site_url = html.escape(raw_url)
+        else:
+            site_url = f"https://www.google.com/search?q={urllib.parse.quote(p.get('name', '') + ' 公式 IR')}"
+
+        if item_type == "stock":
+            finance_url = f"https://finance.yahoo.co.jp/search/?query={urllib.parse.quote(p.get('search_keyword') or p.get('name', ''))}"
+            meta_label = f"市場・テーマ: {html.escape(price)} / 注目ポイント: {html.escape(target)}"
+            btn_html = f"""<div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="{site_url}" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="{finance_url}" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>"""
+        elif is_physical:
+            meta_label = f"目安価格帯: {html.escape(price)} / おすすめ対象: {html.escape(target)}"
             btn_html = f"""<div class="btn-row">
               <a class="btn-amazon" href="{amz_url}" target="_blank" rel="nofollow noopener">Amazonで検索</a>
               <a class="btn-rakuten" href="{rkt_url}" target="_blank" rel="nofollow noopener">楽天市場で検索</a>
             </div>"""
         else:
-            raw_url = (p.get('official_url') or '').strip()
-            if raw_url.startswith('http://') or raw_url.startswith('https://'):
-                site_url = html.escape(raw_url)
-            else:
-                site_url = f"https://www.google.com/search?q={urllib.parse.quote(p.get('name', '') + ' 公式')}"
+            meta_label = f"目安料金: {html.escape(price)} / おすすめ対象: {html.escape(target)}"
             btn_html = f"""<div class="btn-row">
               <a class="btn-amazon" style="background:#2563eb;" href="{site_url}" target="_blank" rel="noopener">🌐 公式サイト・詳細を見る</a>
             </div>"""
@@ -655,7 +695,7 @@ def render_article_html(art: dict) -> str:
             <span class="product-badge">{html.escape(p.get('badge', 'おすすめ'))}</span>
           </div>
           <div class="product-title">{html.escape(p.get('name', ''))}</div>
-          <div class="product-price">目安価格帯: {html.escape(price)} / おすすめ対象: {html.escape(target)}</div>
+          <div class="product-price">{meta_label}</div>
           <ul class="product-features">{feats}</ul>
           <div class="product-pitch">{html.escape(p.get('pitch', ''))}</div>
           {btn_html}
@@ -678,11 +718,19 @@ def render_article_html(art: dict) -> str:
             """
         products_html = f"""
         <section class="products-section">
-          <h3>🛍️ おすすめアイテム・関連ツール {len(products_cards)}選</h3>
+          <h3>📌 注目アイテム・関連企業 {len(products_cards)}選</h3>
           {comp_table}
           {''.join(products_cards)}
         </section>
         """
+        has_stock = any((p.get('item_type') or '').lower() == 'stock' for p in products)
+        if has_stock:
+            products_html += """
+            <div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border-left:4px solid #64748b;font-size:12px;color:#475569;line-height:1.6;">
+              ※本記事は公開ニュースや市場トレンドをもとにした企業分析・情報提供を目的としており、特定の株式・有価証券の売買や投資を推奨するものではありません。投資に関する最終決定はご自身の判断と責任において行ってください。
+            </div>
+            """
+          
 
     safe_slug = html.escape(slug)
     engage_html = f"""
