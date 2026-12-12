@@ -1003,7 +1003,12 @@ def build_admin_page(
           <option value="1_per_day">1日1回（朝 8:00 のみ）</option>
           <option value="paused">自動更新を一時停止（手動のみ）</option>
         </select>
-
+    
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+  <button type="button" onclick="setPresetMode('normal')" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-size:12px;font-weight:bold;cursor:pointer;">✨ 通常テック・ガジェット</button>
+  <button type="button" onclick="setPresetMode('stock')" style="padding:6px 12px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#0f766e;font-size:12px;font-weight:bold;cursor:pointer;">📈 経済・注目企業（ESG分析）</button>
+  <button type="button" onclick="setPresetMode('news')" style="padding:6px 12px;border-radius:8px;border:1px solid #2563eb;background:#eff6ff;color:#2563eb;font-size:12px;font-weight:bold;cursor:pointer;">📰 ニュース解説のみ（商品なし）</button>
+</div>
         <label>✍️ 書いてほしい記事のテーマ・方向性リクエスト</label>
         <textarea id="cfgTopic" rows="3"></textarea>
 
@@ -1013,6 +1018,8 @@ def build_admin_page(
           <option value="5">5個（厳選ベスト5）</option>
           <option value="3">3個（コンパクト3選）</option>
           <option value="1">1個（一点集中ピックアップ）</option>
+            <option value="0">0個（商品を紹介しない・ニュース解説のみ）</option>
+  <option value="-1">AIにおまかせ（記事内容から自動判定）</option>
         </select>
 
         <label>📌 おすすめ商品の書き方・選定ポリシー</label>
@@ -1041,7 +1048,25 @@ def build_admin_page(
     const REPO = "{REPO_NAME}";
 
     document.getElementById("loginGhToken").value = localStorage.getItem("gh_admin_pat") || "";
+        function setPresetMode(mode) {{
+          const topicEl = document.getElementById('cfgTopic');
+          const countEl = document.getElementById('cfgProdCount');
+          const policyEl = document.getElementById('cfgProdPolicy');
 
+          if (mode === 'normal') {{
+            topicEl.value = '最新AIツールやガジェットを分かりやすく解説してください。';
+            countEl.value = '3';
+            policyEl.value = 'メリットと注意点を分かりやすく整理してください。実物商品と無形サービスを正しく区別して紹介してください。';
+          }} else if (mode === 'stock') {{
+            topicEl.value = '現在の経済状況・市場の注目度・企業の社会貢献度（ESG・サステナビリティ）を踏まえて、今注目すべき企業や銘柄の動向を分かりやすく解説してください。';
+            countEl.value = '3';
+            policyEl.value = '経済環境との相性、市場での注目理由、社会貢献への取り組みを3つの軸で整理してください。具体的な株価の数値は記載せず、事業の特徴を中心に紹介してください。';
+          }} else if (mode === 'news') {{
+            topicEl.value = '最新のIT・経済・社会トレンドニュースの背景とポイントを分かりやすく解説してください。';
+            countEl.value = '0';
+            policyEl.value = '今回は商品や企業の紹介は行わず、ニュースの要点と今後の見通しだけを純粋な解説記事としてまとめてください。';
+          }}
+        }}
     function b64ToBytes(b64) {{
       const bin = atob(b64);
       const arr = new Uint8Array(bin.length);
