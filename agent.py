@@ -7,6 +7,7 @@ import secrets
 import smtplib
 import string
 import sys
+import urllib.parse
 from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 import feedparser
