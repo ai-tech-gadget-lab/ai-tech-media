@@ -2509,6 +2509,203 @@
           "url": "https://www.itmedia.co.jp/business/articles/2612/12/news016.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-13 10:50",
+      "slug": "sustainable-future-and-corporate-investment-2026",
+      "category": "経済・注目企業",
+      "title": "激変する世界経済と持続可能な未来へ！いま注目すべき企業と社会貢献の視点",
+      "summary": "不確実性の増す世界経済の中で、持続可能な未来を切り拓く企業や銘柄の動向を分かりやすく解説。経済環境との相性や社会的価値創造の視点から、いま注目すべき10の企業を厳選してランキング形式でご紹介します。",
+      "takeaways": [
+        "現在の経済環境と市場の注目理由がわかる",
+        "企業のESG・サステナビリティ戦略を学べる",
+        "長期的な視点で注目すべき10社を比較できる"
+      ],
+      "products": [
+        {
+          "name": "サントリーホールディングス",
+          "badge": "第1位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.suntory.co.jp/",
+          "target_user": "強靭な事業基盤と環境配慮型経営を重視する方",
+          "price_guide": "非上場・大手総合飲料メーカー",
+          "features": [
+            "迅速な代替システム構築による優れたBCP対応力",
+            "「水と生きる」を体現する徹底した環境保全活動",
+            "国内外での安定したブランド力とグローバル展開"
+          ],
+          "pitch": "困難な状況でも事業を継続するレジリエンスと、環境保全を両立する持続可能な経営モデルが最大の魅力です。",
+          "search_keyword": "サントリー ホールディングス 企業情報"
+        },
+        {
+          "name": "ホンダ",
+          "badge": "第2位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.honda.co.jp/",
+          "target_user": "次世代モビリティや技術革新に期待する方",
+          "price_guide": "東証プライム・輸送用機器",
+          "features": [
+            "49歳の若き新社長による大胆な組織変革",
+            "日産との協業による次世代ソフト基盤の共同開発",
+            "動力源を選ばない柔軟な電動化・SDV戦略"
+          ],
+          "pitch": "業界の垣根を越えたパートナーシップと先進技術により、カーボンニュートラルな未来の移動を切り拓きます。",
+          "search_keyword": "ホンダ 企業情報"
+        },
+        {
+          "name": "ハンティントン・インガルス・インダストリーズ（HII）",
+          "badge": "第3位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.huntingtoningalls.com/",
+          "target_user": "グローバルな防衛・安全保障インフラに注目する方",
+          "price_guide": "米国株・防衛・造船",
+          "features": [
+            "最先端の艦艇近代化改修を完遂する高い技術力",
+            "安定した防衛需要に裏打ちされた堅実な事業基盤",
+            "高度なエンジニアリングによるインフラ保守体制"
+          ],
+          "pitch": "安全保障環境の変化に対応する高度な造船・防衛技術を持ち、社会インフラの安定に不可欠な役割を果たしています。",
+          "search_keyword": "Huntington Ingalls Industries"
+        },
+        {
+          "name": "ラグジュアリーカード",
+          "badge": "第4位",
+          "item_type": "service",
+          "is_physical": false,
+          "official_url": "https://www.luxurycard.co.jp/",
+          "target_user": "上質なサービスと法人決済の効率化を求める経営者",
+          "price_guide": "プレミアム会員制サービス",
+          "features": [
+            "経営者層を中心に高支持を集めるプレミアムカード",
+            "法人経費決済で選ばれる圧倒的な利便性とステータス",
+            "目先のポイントに頼らない本質的な顧客還元"
+          ],
+          "pitch": "妥協のない上質なサービス提供により、多くの経営者から厚い信頼を獲得し成長を続ける注目ブランドです。",
+          "search_keyword": "ラグジュアリーカード 公式"
+        },
+        {
+          "name": "あおぞら銀行",
+          "badge": "第5位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.aozorabank.co.jp/",
+          "target_user": "成長性の高い金融サービスや金利動向に注目する方",
+          "price_guide": "東証プライム・銀行業",
+          "features": [
+            "3年で100万口座を目指すネット預金戦略",
+            "企業融資の強化を支える安定した資金調達基盤",
+            "個人向けデジタルサービスの積極的な拡充"
+          ],
+          "pitch": "決済機能を持たないネット預金など独自の切り口で顧客基盤を拡大し、収益力向上に挑む意欲的な金融機関です。",
+          "search_keyword": "あおぞら銀行 企業情報"
+        },
+        {
+          "name": "楽天証券",
+          "badge": "第6位",
+          "item_type": "service",
+          "is_physical": false,
+          "official_url": "https://www.rakuten-sec.co.jp/",
+          "target_user": "資産形成やセキュリティ・ガバナンスに関心がある方",
+          "price_guide": "証券・金融サービス",
+          "features": [
+            "国内トップクラスの口座数を誇るネット証券",
+            "セキュリティ課題に対する真摯な検証と改善姿勢",
+            "個人投資家の資産形成を支える充実のツール"
+          ],
+          "pitch": "信頼回復に向けた徹底したガバナンス強化と、顧客の資産形成を支えるプラットフォームとしての社会的責任を果たします。",
+          "search_keyword": "楽天証券 公式"
+        },
+        {
+          "name": "トヨタ自動車",
+          "badge": "第7位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://global.toyota/jp/",
+          "target_user": "世界トップクラスの製造業の動向を知りたい方",
+          "price_guide": "東証プライム・輸送用機器",
+          "features": [
+            "全方位の電動化戦略（マルチパスウェイ）",
+            "圧倒的な生産性と強固なグローバルサプライチェーン",
+            "水素社会や次世代モビリティへの先行投資"
+          ],
+          "pitch": "世界のモビリティをリードし続けながら、環境負荷低減と社会的価値の創出を高い次元で両立している企業です。",
+          "search_keyword": "トヨタ自動車 企業情報"
+        },
+        {
+          "name": "任天堂",
+          "badge": "第8位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.nintendo.co.jp/",
+          "target_user": "独自のIPとエンターテインメントに関心がある方",
+          "price_guide": "東証プライム・その他製品",
+          "features": [
+            "世界中のファンを魅了する強力なキャラクターIP",
+            "景気動向に左右されにくい独自のエンタメエコシステム",
+            "次世代ハードウェア展開への高い期待感"
+          ],
+          "pitch": "「独創」を合言葉に、世代を超えて愛されるエンターテインメントを提供し、人々のウェルビーイングに貢献します。",
+          "search_keyword": "任天堂 企業情報"
+        },
+        {
+          "name": "キーエンス",
+          "badge": "第9位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.keyence.co.jp/",
+          "target_user": "高収益なB2BビジネスやFA技術に注目する方",
+          "price_guide": "東証プライム・電気機器",
+          "features": [
+            "ものづくりの省人化を支える世界トップクラスのセンサ技術",
+            "高い営業利益率を誇る独自の直販ビジネスモデル",
+            "製造現場の品質向上と効率化に直結するソリューション"
+          ],
+          "pitch": "世界の製造業の生産性向上に不可欠な存在であり、効率的で持続可能なものづくり現場を力強く支えています。",
+          "search_keyword": "キーエンス 企業情報"
+        },
+        {
+          "name": "ファーストリテイリング",
+          "badge": "第10位",
+          "item_type": "stock",
+          "is_physical": false,
+          "official_url": "https://www.fastretailing.com/jp/",
+          "target_user": "グローバルに展開するアパレルブランドに注目する方",
+          "price_guide": "東証プライム・小売業",
+          "features": [
+            "LifeWearコンセプトに基づく高品質な日常着",
+            "世界市場での圧倒的なブランド浸透力と効率的な流通",
+            "全商品リサイクルなどの積極的な環境・社会貢献"
+          ],
+          "pitch": "世界中の人々の生活を豊かにする服作りと、サプライチェーン全体のサステナビリティ推進を両立させています。",
+          "search_keyword": "ファーストリテイリング 企業情報"
+        }
+      ],
+      "trend_analysis": "現在の市場では、地政学リスクや経済の不確実性が高まる中、単なる短期的な利益追求ではなく、強靭な事業継続性（BCP）、環境配慮（ESG）、そして社会貢献度の高い企業への関心が急速に高まっています。読者は安心できる長期的な視点と、いま本当に注目すべき企業の具体的な特徴を求めており、本記事ではそれらのニーズに応える銘柄を網羅しました。",
+      "referenced_sources": [
+        {
+          "source_name": "NHK ビジネス・経済",
+          "title": "サイバー攻撃で出荷停止のサントリー 代替システムで出荷再開",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261212de90540"
+        },
+        {
+          "source_name": "ITmedia ビジネスオンライン",
+          "title": "49歳新社長に託された「ホンダの逆襲」 破談後も日産と「車の頭脳」を分け合うワケ",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/12/news016.html"
+        },
+        {
+          "source_name": "Yahoo!ニュース 経済総合",
+          "title": "一度“失敗作”扱い受けた「次世代駆逐艦」不遇な10年を経て大幅な近代改修を受け復活！ ただ本領発揮は来年以降 アメリカ",
+          "url": "https://news.yahoo.co.jp/articles/f837780b5f753a5e979fc6c2965e156dab4d7629"
+        },
+        {
+          "source_name": "ITmedia ビジネスオンライン",
+          "title": "他社が値上げ・改悪に走るなか、なぜ「11万円のブラックカード」が一番売れるのか？",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/12/news015.html"
+        }
+      ]
     }
   ]
 }
