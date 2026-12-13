@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>激変する世界経済と持続可能な未来へ！いま注目すべき企業と社会貢献の視点 | AI Tech &amp; Gadget Lab</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --espresso: #3c2a21;
+      --brown-sub: #6f5e53;
+      --terracotta: #d97742;
+      --terracotta-dark: #b85d2b;
+      --cream-box: #f5ede1;
+      --border: #e7dccb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.85;
+      color: var(--espresso);
+      background: var(--bg);
+      margin: 0;
+    }
+    header {
+      background: var(--espresso);
+      color: #fffdf9;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      text-decoration: none;
+      color: #fffdf9;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .admin-link {
+      font-size: 0.8rem !important;
+      background: rgba(255,255,255,0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500 !important;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4a3525 0%, #6b4c35 55%, #8c5a3c 100%);
+      color: #fffdf9;
+      padding: 46px 20px;
+      margin-bottom: 28px;
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .hero h1 { font-size: 1.85rem; margin: 12px 0 8px; line-height: 1.35; }
+    .hero p { color: #f3e8d8; margin: 0; font-size: 0.95rem; }
+    .container-wide { max-width: 960px; margin: 0 auto; padding: 0 20px 44px; }
+    .container-article { max-width: 820px; margin: 28px auto; padding: 0 16px 44px; }
+    .section-heading { font-size: 1.2rem; font-weight: 700; margin: 0 0 16px; color: var(--espresso); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(60, 42, 33, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(60, 42, 33, 0.09); }
+    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      background: #fae6d8;
+      color: var(--terracotta-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .tag-sub {
+      display: inline-block;
+      background: #fef3c7;
+      color: #9a5b13;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .meta { color: var(--brown-sub); font-size: 0.82rem; }
+    .card h2 { font-size: 1.12rem; line-height: 1.45; margin: 0 0 10px; border: none; padding: 0; }
+    .card h2 a { text-decoration: none; color: var(--espresso); }
+    .card h2 a:hover { color: var(--terracotta); }
+    .card p { color: var(--brown-sub); font-size: 0.9rem; margin: 0 0 14px; line-height: 1.65; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.82rem;
+      color: var(--brown-sub);
+    }
+    .read-more { font-size: 0.85rem; font-weight: 700; color: var(--terracotta); text-decoration: none; }
+    .article-paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      box-shadow: 0 4px 16px rgba(60, 42, 33, 0.05);
+    }
+    .back-nav { margin-top: 0; font-size: 0.9rem; }
+    .back-nav a { color: var(--brown-sub); text-decoration: none; }
+    .article-paper h1 { font-size: 1.65rem; line-height: 1.4; margin: 10px 0 18px; color: var(--espresso); }
+    .article-paper h2 {
+      font-size: 1.25rem;
+      color: var(--espresso);
+      background: var(--cream-box);
+      border-left: 5px solid var(--terracotta);
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 2.2em;
+    }
+    .takeaways-box {
+      background: #fff8eb;
+      border: 1px solid #f3d9a4;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .takeaways-title { font-weight: 700; color: #9a5b13; font-size: 0.95rem; margin-bottom: 8px; }
+    .takeaways-box ul { margin: 0; padding-left: 20px; }
+    .takeaways-box li { margin-bottom: 4px; font-size: 0.93rem; }
+    .toc-box {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 28px;
+    }
+    .toc-title { font-weight: 700; font-size: 0.92rem; color: var(--espresso); margin-bottom: 8px; }
+    .toc-box ol { margin: 0; padding-left: 20px; }
+    .toc-box li { margin-bottom: 4px; font-size: 0.9rem; }
+    .toc-box a { color: var(--terracotta-dark); text-decoration: none; }
+    .products-section {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+    }
+    .comp-table-wrap { overflow-x: auto; margin: 16px 0 26px; }
+    .comp-table {
+      width: 100%; border-collapse: collapse; font-size: 0.86rem;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .comp-table th { background: var(--espresso); color: #fffdf9; padding: 10px; text-align: left; }
+    .comp-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; }
+    .comp-table a { color: var(--terracotta-dark); font-weight: 700; text-decoration: none; }
+    .product-card {
+      background: #fff9f2;
+      border: 1px solid #ecc9ab;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .product-rank {
+      display: inline-block;
+      background: var(--espresso);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .product-title { font-size: 1.12rem; font-weight: 700; margin: 8px 0 4px; color: var(--espresso); }
+    .product-price { font-size: 0.84rem; color: var(--brown-sub); margin-bottom: 10px; }
+    .product-features { margin: 8px 0 12px; padding-left: 20px; font-size: 0.9rem; }
+    .product-pitch { font-size: 0.92rem; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-amazon {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #e67e22; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .btn-rakuten {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #c0392b; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .engage-box {
+      margin-top: 32px;
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .like-btn {
+      background: #fff;
+      border: 1px solid #e5b89b;
+      color: var(--terracotta-dark);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .like-btn.liked { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .comment-form { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-form input, .comment-form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 0.9rem;
+    }
+    .comment-submit {
+      align-self: flex-start; background: var(--espresso); color: #fff;
+      border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .comment-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--brown-sub);
+      font-size: 0.8rem;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html">☕ AI Tech &amp; Gadget Lab</a>
+      <a href="./admin.html" class="admin-link">🔒 管理者</a>
+    </div>
+  </header>
+  
+  <main class="container-article">
+    <p class="back-nav"><a href="./index.html">← 記事一覧へ戻る</a></p>
+    
+    <article class="article-paper">
+      <div class="card-top">
+        <span class="tag">経済・注目企業</span>
+        <span class="tag-sub">🛍️ おすすめ0選</span>
+        <span class="meta">公開日: 2026-12-13 10:48</span>
+      </div>
+      <h1>激変する世界経済と持続可能な未来へ！いま注目すべき企業と社会貢献の視点</h1>
+      
+        <div class="takeaways-box">
+          <div class="takeaways-title">💡 この記事でわかること</div>
+          <ul><li>経済環境とESG経営の重要性がわかる</li><li>持続可能な成長を続ける企業の特徴</li><li>これからの時代にふさわしい企業の見極め方</li></ul>
+        </div>
+        
+      
+    <nav class="toc-box">
+      <div class="toc-title">📑 この記事の目次</div>
+      <ol><li><a href="#sec-1">変わりゆく経済環境と持続可能な企業経営のいま</a></li><li><a href="#sec-2">市場で存在感を高める企業と社会貢献の取り組み</a></li><li><a href="#sec-3">失敗しない企業研究と長期的な視点の持ち方</a></li></ol>
+    </nav>
+    <h2 id="sec-1">変わりゆく経済環境と持続可能な企業経営のいま</h2>
+<p>日々のニュースを見渡すと、国際情勢の緊張緩和に向けた動きや、サプライチェーンの再構築など、世界経済は大きな転換点を迎えています。こうした不確実性の高い時代において、企業の価値を測る尺度は単なる利益の追求だけに留まりません。環境への配慮や社会的責任を果たす「ESG・サステナビリティ経営」をどれだけ真摯に実践しているかが、企業の持続可能性を大きく左右する要因となっています。</p>
+<h2 id="sec-2">市場で存在感を高める企業と社会貢献の取り組み</h2>
+<p>私たちが日々の生活やビジネスを通じて支える企業には、単なる経済活動を超えた社会的価値の創造が求められています。環境負荷の低減に向けた技術革新や、サプライチェーン全体の透明性確保など、社会課題の解決に正面から取り組む企業ほど、長期的な市場での信頼を集めています。具体的な数値に捉われず、その企業がどのようなビジョンを掲げ、社会にどのような価値を提供しているかを見極めることが大切です。</p>
+<h2 id="sec-3">失敗しない企業研究と長期的な視点の持ち方</h2>
+<p>これからの時代に注目すべき企業を見極めるためには、「経済環境との相性」「市場での注目理由」「社会貢献への取り組み」という3つの軸を意識することがポイントです。目先のトレンドだけに流されるのではなく、変化の激しい時代をしなやかに乗り越える強さと、社会的な信頼性を兼ね備えた企業を選ぶことで、より確かな未来への洞察が深まります。ご自身の価値観と企業の方向性を照らし合わせながら、じっくりと向き合ってみてください。</p>
+      
+      
+    <section class="engage-box" data-slug="sustainable-future-and-notable-companies">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <button id="likeBtn" class="like-btn" onclick="toggleLike()">❤️ いいね！ <span id="likeCount">0</span></button>
+        <span class="meta">👁️ 閲覧数: <strong id="viewCount">1</strong>回</span>
+      </div>
+      <div class="comment-form">
+        <strong style="font-size:0.95rem;margin-top:8px;">💬 読者コメントを投稿する</strong>
+        <input type="text" id="cName" placeholder="お名前（省略時は「通りすがりの読者」）">
+        <textarea id="cBody" rows="2" placeholder="記事の感想や質問を書いてみましょう"></textarea>
+        <button class="comment-submit" onclick="addComment()">コメントを送信</button>
+      </div>
+      <div id="commentList"></div>
+    </section>
+    <script>
+      const SLUG = "sustainable-future-and-notable-companies";
+      const KEY = "media_stats_" + SLUG;
+      function getStats() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY)) || { views: 0, likes: 0, liked: false, comments: [] };
+        } catch(e) { return { views: 0, likes: 0, liked: false, comments: [] }; }
+      }
+      function saveStats(st) { localStorage.setItem(KEY, JSON.stringify(st)); }
+      function renderStats() {
+        const st = getStats();
+        document.getElementById("viewCount").textContent = st.views;
+        document.getElementById("likeCount").textContent = st.likes;
+        const btn = document.getElementById("likeBtn");
+        btn.classList.toggle("liked", !!st.liked);
+        const list = document.getElementById("commentList");
+        list.innerHTML = (st.comments || []).map(c =>
+          `<div class="comment-item"><strong>${c.name}</strong> <span class="meta">(${c.time})</span><br>${c.text}</div>`
+        ).join("");
+      }
+      function toggleLike() {
+        const st = getStats();
+        st.liked = !st.liked;
+        st.likes = Math.max(0, (st.likes || 0) + (st.liked ? 1 : -1));
+        saveStats(st);
+        renderStats();
+      }
+      function addComment() {
+        const bodyEl = document.getElementById("cBody");
+        const text = bodyEl.value.trim();
+        if (!text) return;
+        const name = document.getElementById("cName").value.trim() || "通りすがりの読者";
+        const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+        const st = getStats();
+        st.comments.unshift({ name: esc(name), text: esc(text), time: new Date().toLocaleDateString("ja-JP") });
+        bodyEl.value = "";
+        saveStats(st);
+        renderStats();
+      }
+      (function init() {
+        const st = getStats();
+        st.views = (st.views || 0) + 1;
+        saveStats(st);
+        renderStats();
+      })();
+    </script>
+    
+    </article>
+    
+  </main>
+  <footer><p>※本サイトはAIを活用して最新情報を整理・発信しています。記事内にはプロモーションリンクが含まれる場合があります。</p></footer>
+</body>
+</html>

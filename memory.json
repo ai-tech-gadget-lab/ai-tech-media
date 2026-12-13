@@ -2478,6 +2478,37 @@
           "url": "http://www3.nhk.or.jp/news/html/20260808/k10015199811000.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-13 10:48",
+      "slug": "sustainable-future-and-notable-companies",
+      "category": "経済・注目企業",
+      "title": "激変する世界経済と持続可能な未来へ！いま注目すべき企業と社会貢献の視点",
+      "summary": "世界情勢の変化や環境・社会課題に向き合う企業姿勢が問われる今、これからの時代をリードする注目企業の動向と、持続可能な未来を築くための企業選びの視点をわかりやすく解説します。",
+      "takeaways": [
+        "経済環境とESG経営の重要性がわかる",
+        "持続可能な成長を続ける企業の特徴",
+        "これからの時代にふさわしい企業の見極め方"
+      ],
+      "products": [],
+      "trend_analysis": "世界的な経済情勢の変動や地政学的リスクが意識されるなか、単なる業績だけでなく企業の社会的責任やESGへの取り組みが重要な判断基準となっています。読者が不確実な時代を前向きに生き抜くための、持続可能性と事業の強さを兼ね備えた企業の本質的な価値に焦点を当てました。",
+      "referenced_sources": [
+        {
+          "source_name": "NHK ビジネス・経済",
+          "title": "EV購入補助 来月登録車から再び対象で最終調整 最大78万円軸に",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261212de90717"
+        },
+        {
+          "source_name": "NHK ビジネス・経済",
+          "title": "WTI原油先物1バレル75ドル台 約4か月ぶり水準に下落",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261212de90513"
+        },
+        {
+          "source_name": "ITmedia ビジネスオンライン",
+          "title": "49歳新社長に託された「ホンダの逆襲」　破談後も日産と「車の頭脳」を分け合うワケ",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/12/news016.html"
+        }
+      ]
     }
   ]
 }
