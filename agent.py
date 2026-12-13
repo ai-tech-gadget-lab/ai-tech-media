@@ -251,9 +251,9 @@ def generate_article(
     - body_markdownは「導入（読者の悩み・背景）→ 技術・トレンドの分かりやすい解説 → 失敗しない選び方・活用のポイント」の構成で、見出しには ## と ### を使うこと
     {product_rule_text}
     - slugは必ず半角英小文字とハイフンのみで構成すること
-    - trend_analysisには「世の中の人が今何を求めていて、なぜこのテーマ・商品を選んだか」を120〜200文字でまとめること
+    - trend_analysisには「世の中の人が今何を求めていて、なぜこのテーマ・商品を選んだか」を120〜500文字でまとめること
     - referenced_sourcesには、実際に参考にした項目（2〜4件）を、与えられたデータの source_name / title / url を正確にそのまま転記して入れること（架空のURLは禁止）
-
+    
     【収集したニュース・世の中のトレンドデータ】
     {json.dumps(collected_data, ensure_ascii=False)}
     """
