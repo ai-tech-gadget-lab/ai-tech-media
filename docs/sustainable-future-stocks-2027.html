@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>激変する世界経済と持続可能な未来へ！いま注目すべき企業・銘柄10選 | AI Tech &amp; Gadget Lab</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --espresso: #3c2a21;
+      --brown-sub: #6f5e53;
+      --terracotta: #d97742;
+      --terracotta-dark: #b85d2b;
+      --cream-box: #f5ede1;
+      --border: #e7dccb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.85;
+      color: var(--espresso);
+      background: var(--bg);
+      margin: 0;
+    }
+    header {
+      background: var(--espresso);
+      color: #fffdf9;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      text-decoration: none;
+      color: #fffdf9;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .admin-link {
+      font-size: 0.8rem !important;
+      background: rgba(255,255,255,0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500 !important;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4a3525 0%, #6b4c35 55%, #8c5a3c 100%);
+      color: #fffdf9;
+      padding: 46px 20px;
+      margin-bottom: 28px;
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .hero h1 { font-size: 1.85rem; margin: 12px 0 8px; line-height: 1.35; }
+    .hero p { color: #f3e8d8; margin: 0; font-size: 0.95rem; }
+    .container-wide { max-width: 960px; margin: 0 auto; padding: 0 20px 44px; }
+    .container-article { max-width: 820px; margin: 28px auto; padding: 0 16px 44px; }
+    .section-heading { font-size: 1.2rem; font-weight: 700; margin: 0 0 16px; color: var(--espresso); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(60, 42, 33, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(60, 42, 33, 0.09); }
+    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      background: #fae6d8;
+      color: var(--terracotta-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .tag-sub {
+      display: inline-block;
+      background: #fef3c7;
+      color: #9a5b13;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .meta { color: var(--brown-sub); font-size: 0.82rem; }
+    .card h2 { font-size: 1.12rem; line-height: 1.45; margin: 0 0 10px; border: none; padding: 0; }
+    .card h2 a { text-decoration: none; color: var(--espresso); }
+    .card h2 a:hover { color: var(--terracotta); }
+    .card p { color: var(--brown-sub); font-size: 0.9rem; margin: 0 0 14px; line-height: 1.65; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.82rem;
+      color: var(--brown-sub);
+    }
+    .read-more { font-size: 0.85rem; font-weight: 700; color: var(--terracotta); text-decoration: none; }
+    .article-paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      box-shadow: 0 4px 16px rgba(60, 42, 33, 0.05);
+    }
+    .back-nav { margin-top: 0; font-size: 0.9rem; }
+    .back-nav a { color: var(--brown-sub); text-decoration: none; }
+    .article-paper h1 { font-size: 1.65rem; line-height: 1.4; margin: 10px 0 18px; color: var(--espresso); }
+    .article-paper h2 {
+      font-size: 1.25rem;
+      color: var(--espresso);
+      background: var(--cream-box);
+      border-left: 5px solid var(--terracotta);
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 2.2em;
+    }
+    .takeaways-box {
+      background: #fff8eb;
+      border: 1px solid #f3d9a4;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .takeaways-title { font-weight: 700; color: #9a5b13; font-size: 0.95rem; margin-bottom: 8px; }
+    .takeaways-box ul { margin: 0; padding-left: 20px; }
+    .takeaways-box li { margin-bottom: 4px; font-size: 0.93rem; }
+    .toc-box {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 28px;
+    }
+    .toc-title { font-weight: 700; font-size: 0.92rem; color: var(--espresso); margin-bottom: 8px; }
+    .toc-box ol { margin: 0; padding-left: 20px; }
+    .toc-box li { margin-bottom: 4px; font-size: 0.9rem; }
+    .toc-box a { color: var(--terracotta-dark); text-decoration: none; }
+    .products-section {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+    }
+    .comp-table-wrap { overflow-x: auto; margin: 16px 0 26px; }
+    .comp-table {
+      width: 100%; border-collapse: collapse; font-size: 0.86rem;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .comp-table th { background: var(--espresso); color: #fffdf9; padding: 10px; text-align: left; }
+    .comp-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; }
+    .comp-table a { color: var(--terracotta-dark); font-weight: 700; text-decoration: none; }
+    .product-card {
+      background: #fff9f2;
+      border: 1px solid #ecc9ab;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .product-rank {
+      display: inline-block;
+      background: var(--espresso);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .product-title { font-size: 1.12rem; font-weight: 700; margin: 8px 0 4px; color: var(--espresso); }
+    .product-price { font-size: 0.84rem; color: var(--brown-sub); margin-bottom: 10px; }
+    .product-features { margin: 8px 0 12px; padding-left: 20px; font-size: 0.9rem; }
+    .product-pitch { font-size: 0.92rem; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-amazon {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #e67e22; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .btn-rakuten {
+      flex: 1; min-width: 170px; text-align: center;
+      background: #c0392b; color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .engage-box {
+      margin-top: 32px;
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .like-btn {
+      background: #fff;
+      border: 1px solid #e5b89b;
+      color: var(--terracotta-dark);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .like-btn.liked { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .comment-form { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-form input, .comment-form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 0.9rem;
+    }
+    .comment-submit {
+      align-self: flex-start; background: var(--espresso); color: #fff;
+      border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .comment-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--brown-sub);
+      font-size: 0.8rem;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html">☕ AI Tech &amp; Gadget Lab</a>
+      <a href="./admin.html" class="admin-link">🔒 管理者</a>
+    </div>
+  </header>
+  
+  <main class="container-article">
+    <p class="back-nav"><a href="./index.html">← 記事一覧へ戻る</a></p>
+    
+    <article class="article-paper">
+      <div class="card-top">
+        <span class="tag">経済・注目企業</span>
+        <span class="tag-sub">🛍️ おすすめ10選</span>
+        <span class="meta">公開日: 2026-12-13 11:31</span>
+      </div>
+      <h1>激変する世界経済と持続可能な未来へ！いま注目すべき企業・銘柄10選</h1>
+      
+        <div class="takeaways-box">
+          <div class="takeaways-title">💡 この記事でわかること</div>
+          <ul><li>ESGや社会貢献度の高い企業の見極め方がわかる</li><li>国内外の注目銘柄の市場での立ち位置を把握できる</li><li>これからの時代に求められる資産形成の視点が身につく</li></ul>
+        </div>
+        
+      
+    <nav class="toc-box">
+      <div class="toc-title">📑 この記事の目次</div>
+      <ol><li><a href="#sec-1">はじめに：変化の激しい時代に必要な視点とは</a></li><li><a href="#sec-2">市場の注目度とサステナビリティを掛け合わせた企業選定のポイント</a></li><li><a href="#sec-3">失敗しない銘柄選びとこれからの資産形成のヒント</a></li></ol>
+    </nav>
+    <h2 id="sec-1">はじめに：変化の激しい時代に必要な視点とは</h2>
+<p>日々のニュースを見渡すと、世界情勢の変動や経済環境の目まぐるしい変化など、私たちを取り巻く状況は常に揺れ動いています。「将来に向けてどのように資産を築き、どの企業を応援すべきか」と悩んでいる方も多いのではないでしょうか。このような不確実性の高い時代だからこそ、単に目先の利益を追求するだけでなく、企業の社会貢献度（ESG）やサステナビリティ、そして長期的な成長性を見極めることが非常に重要になっています。</p>
+<h2 id="sec-2">市場の注目度とサステナビリティを掛け合わせた企業選定のポイント</h2>
+<p>現代のマーケットにおいて、環境問題への配慮や社会的責任を果たす企業は、投資家からの評価も高まる傾向にあります。ここでは、経済環境との相性、市場での注目理由、そして社会貢献への取り組みという3つの軸を大切にしながら、将来性豊かな企業や銘柄を読み解いていきます。</p>
+<h3>1. 経済環境の波を乗り越えるビジネスモデル</h3>
+<p>変動する金利や物価高の中でも、確固たる収益基盤を持ち、持続的な成長を描ける企業は強い魅力を持っています。</p>
+<h3>2. 社会的課題を解決するイノベーション</h3>
+<p>環境負荷の低減やデジタル社会の安全性向上など、現代社会が抱える課題に対して独自の解決策を提示している企業に注目が集まっています。</p>
+<h2 id="sec-3">失敗しない銘柄選びとこれからの資産形成のヒント</h2>
+<p>投資や企業研究を行う際は、一時のトレンドに流されず、その企業が持つ本質的な価値や社会的意義に目を向けることが大切です。分散投資を心掛け、ご自身のライフプランやリスク許容度に合わせた無理のない形を取り入れることで、変化の激しい時代をしなやかに乗りこなすことができるでしょう。</p>
+      
+        <section class="products-section">
+          <h3>📌 注目アイテム・関連企業 10選</h3>
+          
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr><th>順位</th><th>アイテム・ツール名</th><th>こんな人におすすめ</th><th>目安価格</th></tr>
+                </thead>
+                <tbody>
+        <tr>
+          <td><strong>👑 第1位</strong></td>
+          <td><a href="#prod-1">セールスフォース（CRM）</a></td>
+          <td>企業のDXやAIエージェント活用による業務効率化に関心がある投資家</td>
+          <td>米国株式市場・クラウド/AIエージェント分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>👑 第2位</strong></td>
+          <td><a href="#prod-2">エヌビディア（NVDA）</a></td>
+          <td>最先端AI半導体の市場動向とグローバルなテック企業に注目する方</td>
+          <td>米国株式市場・半導体/AIインフラ分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>👑 第3位</strong></td>
+          <td><a href="#prod-3">ホンダ（7267）</a></td>
+          <td>次世代モビリティや自動車業界の構造改革に関心がある投資家</td>
+          <td>日本株式市場・自動車/モビリティ分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第4位</strong></td>
+          <td><a href="#prod-4">マイクロソフト（MSFT）</a></td>
+          <td>安定した財務基盤と最先端のクラウド・AI技術に投資したい方</td>
+          <td>米国株式市場・クラウド/ソフトウェア分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第5位</strong></td>
+          <td><a href="#prod-5">あおぞら銀行（8304）</a></td>
+          <td>国内の金利環境の変化や金融サービスの刷新に注目する投資家</td>
+          <td>日本株式市場・銀行/金融サービス分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第6位</strong></td>
+          <td><a href="#prod-6">アマゾン・ドット・コム（AMZN）</a></td>
+          <td>グローバルなEコマースとクラウド市場のリーダーに注目する方</td>
+          <td>米国株式市場・EC/クラウドサービス分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第7位</strong></td>
+          <td><a href="#prod-7">富士通（6702）</a></td>
+          <td>日本のIT企業のDX推進や働き方改革の動向に興味がある方</td>
+          <td>日本株式市場・ITサービス/DX分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第8位</strong></td>
+          <td><a href="#prod-8">アップル（AAPL）</a></td>
+          <td>世界的なブランド力と強力なエコシステムを持つ企業に投資したい方</td>
+          <td>米国株式市場・コンシューマーテック分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第9位</strong></td>
+          <td><a href="#prod-9">トヨタ自動車（7203）</a></td>
+          <td>グローバルな自動車市場の動向とマルチパスウェイ戦略に注目する方</td>
+          <td>日本株式市場・自動車/モビリティ分野</td>
+        </tr>
+        
+        <tr>
+          <td><strong>第10位</strong></td>
+          <td><a href="#prod-10">アルファベット（GOOGL）</a></td>
+          <td>検索エンジンやAI分野のグローバルリーダーに投資したい方</td>
+          <td>米国株式市場・インターネット/AI分野</td>
+        </tr>
+        </tbody>
+              </table>
+            </div>
+            
+          
+        <div class="product-card" id="prod-1">
+          <div>
+            <span class="product-rank">👑 第1位</span>
+            <span class="product-badge">第1位</span>
+          </div>
+          <div class="product-title">セールスフォース（CRM）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・クラウド/AIエージェント分野 / 注目ポイント: 企業のDXやAIエージェント活用による業務効率化に関心がある投資家</div>
+          <ul class="product-features"><li>四半期売上高が大幅に拡大し成長を継続</li><li>ビジネス向け協業ツールからAIエージェント基盤へ進化</li><li>持続可能なクラウド運用の推進</li></ul>
+          <div class="product-pitch">クラウド分野の巨像でありながら、AIエージェントのインフラとして新たな価値を創造しています。環境配慮型のデータセンター運用などESG経営にも積極的であり、長期的な成長が期待できる注目銘柄です。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.salesforce.com/jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%82%BB%E3%83%BC%E3%83%AB%E3%82%B9%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B9%20%E6%B1%BA%E7%AE%97%20AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-2">
+          <div>
+            <span class="product-rank">👑 第2位</span>
+            <span class="product-badge">第2位</span>
+          </div>
+          <div class="product-title">エヌビディア（NVDA）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・半導体/AIインフラ分野 / 注目ポイント: 最先端AI半導体の市場動向とグローバルなテック企業に注目する方</div>
+          <ul class="product-features"><li>生成AIの爆発的普及を支える圧倒的なシェア</li><li>省電力化を進める次世代チップの開発</li><li>産業全体のデジタル変革を牽引</li></ul>
+          <div class="product-pitch">AIブームの中心に位置し、世界中のテクノロジー企業をハードウェア面から支える不可欠な存在です。環境負荷低減に向けた高効率なプロセッサ開発など、サステナブルな技術革新への貢献度も高く評価されています。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.nvidia.com/ja-jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%82%A8%E3%83%8C%E3%83%93%E3%83%87%E3%82%A3%E3%82%A2%20%E5%8D%8A%E5%B0%8E%E4%BD%93%20AI" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-3">
+          <div>
+            <span class="product-rank">👑 第3位</span>
+            <span class="product-badge">第3位</span>
+          </div>
+          <div class="product-title">ホンダ（7267）</div>
+          <div class="product-price">市場・テーマ: 日本株式市場・自動車/モビリティ分野 / 注目ポイント: 次世代モビリティや自動車業界の構造改革に関心がある投資家</div>
+          <ul class="product-features"><li>新世代経営陣による果敢な変革と戦略</li><li>日産などとのソフトウェア・頭脳の共同開発推進</li><li>電動化と環境負荷ゼロを目指す社会貢献</li></ul>
+          <div class="product-pitch">若手リーダーへのバトンタッチや他社との協業を通じて、激変するモビリティ市場で独自の逆襲を図っています。環境に優しい次世代自動車の普及や脱炭素社会の実現に向けた取り組みが、今後の企業価値を高めるカギとなります。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://global.honda/jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%83%9B%E3%83%B3%E3%83%80%20%E6%A0%AA%E5%BC%8F%20%E8%87%AA%E5%8B%95%E8%BB%8A%20%E7%B5%8C%E5%96%B6" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-4">
+          <div>
+            <span class="product-rank">第4位</span>
+            <span class="product-badge">第4位</span>
+          </div>
+          <div class="product-title">マイクロソフト（MSFT）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・クラウド/ソフトウェア分野 / 注目ポイント: 安定した財務基盤と最先端のクラウド・AI技術に投資したい方</div>
+          <ul class="product-features"><li>クラウドサービスとAIの強力なシナジー</li><li>カーボンネガティブの実現に向けた先進的ESG目標</li><li>堅実な収益性と幅広い事業ポートフォリオ</li></ul>
+          <div class="product-pitch">安定した経営基盤を持ちながらも、生成AIをはじめとする最先端技術の社会実装をリードしています。環境目標の達成に向けた積極的な投資など、サステナビリティと収益性の両立において模範的な企業です。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.microsoft.com/ja-jp" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%AD%E3%82%BD%E3%83%95%E3%83%88%20%E6%A0%AA%E5%BC%8F%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20ESG" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-5">
+          <div>
+            <span class="product-rank">第5位</span>
+            <span class="product-badge">第5位</span>
+          </div>
+          <div class="product-title">あおぞら銀行（8304）</div>
+          <div class="product-price">市場・テーマ: 日本株式市場・銀行/金融サービス分野 / 注目ポイント: 国内の金利環境の変化や金融サービスの刷新に注目する投資家</div>
+          <ul class="product-features"><li>決済機能を持たないネット預金など新たな個人向け戦略</li><li>企業融資の強化と資金調達基盤の安定化</li><li>地域社会や顧客に寄り添う金融サービス</li></ul>
+          <div class="product-pitch">インターネット専用預金の拡大など、変化する金融ニーズを捉えた独自の戦略を展開しています。強固な顧客基盤を背景にした堅実な事業運営と、社会の資金循環を支える公共性の高さが魅力の銘柄です。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.aozorabank.co.jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%81%82%E3%81%8A%E3%81%9E%E3%82%89%E9%8A%80%E8%A1%8C%20%E3%83%8D%E3%83%83%E3%83%88%E9%A0%90%E9%87%91%20%E7%B5%8C%E5%96%B6" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-6">
+          <div>
+            <span class="product-rank">第6位</span>
+            <span class="product-badge">第6位</span>
+          </div>
+          <div class="product-title">アマゾン・ドット・コム（AMZN）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・EC/クラウドサービス分野 / 注目ポイント: グローバルなEコマースとクラウド市場のリーダーに注目する方</div>
+          <ul class="product-features"><li>AWSによる高収益なクラウドインフラ提供</li><li>再生可能エネルギーの積極的な調達と活用</li><li>物流網の効率化による環境負荷低減</li></ul>
+          <div class="product-pitch">世界的なEC市場とクラウド市場を同時に牽引する巨大企業です。事業規模の大きさを活かした大規模な再生可能エネルギー投資など、環境面での社会的責任を果たす姿勢が投資家からも高く評価されています。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.amazon.co.jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%20AWS%20%E5%86%8D%E7%94%9F%E5%8F%AF%E8%83%BD%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%20%E6%A0%AA%E5%BC%8F" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-7">
+          <div>
+            <span class="product-rank">第7位</span>
+            <span class="product-badge">第7位</span>
+          </div>
+          <div class="product-title">富士通（6702）</div>
+          <div class="product-price">市場・テーマ: 日本株式市場・ITサービス/DX分野 / 注目ポイント: 日本のIT企業のDX推進や働き方改革の動向に興味がある方</div>
+          <ul class="product-features"><li>オフィス改革やデジタル活用による業務効率化</li><li>サステナブルな社会を支えるITソリューション</li><li>JTCからの脱却を目指す先進的な組織変革</li></ul>
+          <div class="product-pitch">自社の働き方改革やオフィススリム化を成功させ、そのノウハウを顧客企業のDX支援へと還元しています。持続可能なデジタル社会のインフラを構築するパートナーとして、日本国内で存在感を高めています。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.fujitsu.com/jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E5%AF%8C%E5%A3%AB%E9%80%9A%20DX%20%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B9%E6%94%B9%E9%9D%A9%20%E6%A0%AA%E5%BC%8F" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-8">
+          <div>
+            <span class="product-rank">第8位</span>
+            <span class="product-badge">第8位</span>
+          </div>
+          <div class="product-title">アップル（AAPL）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・コンシューマーテック分野 / 注目ポイント: 世界的なブランド力と強力なエコシステムを持つ企業に投資したい方</div>
+          <ul class="product-features"><li>プライバシー保護を重視したデバイスとサービス</li><li>サプライチェーン全体でのカーボンニュートラル推進</li><li>高い顧客ロイヤルティと安定した収益力</li></ul>
+          <div class="product-pitch">圧倒的なブランド力と洗練された製品群で世界中のユーザーを魅了し続けています。環境配慮型素材の積極採用など、サステナビリティへの取り組みを製品価値に直結させる卓越した経営手腕が光ります。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://www.apple.com/jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%20%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%B3%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%88%E3%83%A9%E3%83%AB%20%E6%A0%AA%E5%BC%8F" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-9">
+          <div>
+            <span class="product-rank">第9位</span>
+            <span class="product-badge">第9位</span>
+          </div>
+          <div class="product-title">トヨタ自動車（7203）</div>
+          <div class="product-price">市場・テーマ: 日本株式市場・自動車/モビリティ分野 / 注目ポイント: グローバルな自動車市場の動向とマルチパスウェイ戦略に注目する方</div>
+          <ul class="product-features"><li>全方位型の電動化戦略（マルチパスウェイ）</li><li>サプライチェーン全体での環境負荷低減の取り組み</li><li>揺るぎない財務基盤と高い国際競争力</li></ul>
+          <div class="product-pitch">世界の自動車市場をリードし続ける日本屈指の企業です。地域ごとのニーズに合わせた多様な動力源の提供と、持続可能なモノづくりへの真摯な姿勢が、不確実な経済情勢の中でも抜群の安心感を生んでいます。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://global.toyota/jp/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%83%88%E3%83%A8%E3%82%BF%E8%87%AA%E5%8B%95%E8%BB%8A%20%E9%9B%BB%E5%8B%95%E5%8C%96%E6%88%A6%E7%95%A5%20%E6%A0%AA%E5%BC%8F" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        <div class="product-card" id="prod-10">
+          <div>
+            <span class="product-rank">第10位</span>
+            <span class="product-badge">第10位</span>
+          </div>
+          <div class="product-title">アルファベット（GOOGL）</div>
+          <div class="product-price">市場・テーマ: 米国株式市場・インターネット/AI分野 / 注目ポイント: 検索エンジンやAI分野のグローバルリーダーに投資したい方</div>
+          <ul class="product-features"><li>高度なAI技術と検索・クラウドの統合</li><li>24時間365日のカーボンフリーエネルギー調達目標</li><li>デジタル社会のインフラとしての圧倒的な影響力</li></ul>
+          <div class="product-pitch">私たちのデジタルライフに欠かせない情報インフラを提供しながら、AI技術の発展を牽引しています。環境負荷の少ないデータセンター運用など、地球環境への配慮を組み込んだ持続可能な成長戦略を描いています。</div>
+          <div class="btn-row">
+              <a class="btn-amazon" style="background:#0f766e;" href="https://abc.xyz/" target="_blank" rel="noopener">🏢 企業・IR公式サイト</a>
+              <a class="btn-rakuten" style="background:#2563eb;" href="https://finance.yahoo.co.jp/search/?query=%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%99%E3%83%83%E3%83%88%20AI%20%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%B3%E3%83%95%E3%83%AA%E3%83%BC%20%E6%A0%AA%E5%BC%8F" target="_blank" rel="noopener">📈 株価・企業情報を見る</a>
+            </div>
+        </div>
+        
+        </section>
+        
+            <div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border-left:4px solid #64748b;font-size:12px;color:#475569;line-height:1.6;">
+              ※本記事は公開ニュースや市場トレンドをもとにした企業分析・情報提供を目的としており、特定の株式・有価証券の売買や投資を推奨するものではありません。投資に関する最終決定はご自身の判断と責任において行ってください。
+            </div>
+            
+      
+    <section class="engage-box" data-slug="sustainable-future-stocks-2027">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <button id="likeBtn" class="like-btn" onclick="toggleLike()">❤️ いいね！ <span id="likeCount">0</span></button>
+        <span class="meta">👁️ 閲覧数: <strong id="viewCount">1</strong>回</span>
+      </div>
+      <div class="comment-form">
+        <strong style="font-size:0.95rem;margin-top:8px;">💬 読者コメントを投稿する</strong>
+        <input type="text" id="cName" placeholder="お名前（省略時は「通りすがりの読者」）">
+        <textarea id="cBody" rows="2" placeholder="記事の感想や質問を書いてみましょう"></textarea>
+        <button class="comment-submit" onclick="addComment()">コメントを送信</button>
+      </div>
+      <div id="commentList"></div>
+    </section>
+    <script>
+      const SLUG = "sustainable-future-stocks-2027";
+      const KEY = "media_stats_" + SLUG;
+      function getStats() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY)) || { views: 0, likes: 0, liked: false, comments: [] };
+        } catch(e) { return { views: 0, likes: 0, liked: false, comments: [] }; }
+      }
+      function saveStats(st) { localStorage.setItem(KEY, JSON.stringify(st)); }
+      function renderStats() {
+        const st = getStats();
+        document.getElementById("viewCount").textContent = st.views;
+        document.getElementById("likeCount").textContent = st.likes;
+        const btn = document.getElementById("likeBtn");
+        btn.classList.toggle("liked", !!st.liked);
+        const list = document.getElementById("commentList");
+        list.innerHTML = (st.comments || []).map(c =>
+          `<div class="comment-item"><strong>${c.name}</strong> <span class="meta">(${c.time})</span><br>${c.text}</div>`
+        ).join("");
+      }
+      function toggleLike() {
+        const st = getStats();
+        st.liked = !st.liked;
+        st.likes = Math.max(0, (st.likes || 0) + (st.liked ? 1 : -1));
+        saveStats(st);
+        renderStats();
+      }
+      function addComment() {
+        const bodyEl = document.getElementById("cBody");
+        const text = bodyEl.value.trim();
+        if (!text) return;
+        const name = document.getElementById("cName").value.trim() || "通りすがりの読者";
+        const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+        const st = getStats();
+        st.comments.unshift({ name: esc(name), text: esc(text), time: new Date().toLocaleDateString("ja-JP") });
+        bodyEl.value = "";
+        saveStats(st);
+        renderStats();
+      }
+      (function init() {
+        const st = getStats();
+        st.views = (st.views || 0) + 1;
+        saveStats(st);
+        renderStats();
+      })();
+    </script>
+    
+    </article>
+    
+  </main>
+  <footer><p>※本サイトはAIを活用して最新情報を整理・発信しています。記事内にはプロモーションリンクが含まれる場合があります。</p></footer>
+</body>
+</html>
