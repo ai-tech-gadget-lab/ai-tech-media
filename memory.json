@@ -4242,6 +4242,32 @@
           "url": "https://www.economist.com/finance-and-economics/2026/12/15/europes-banks-measure-up-to-americas-better-than-you-might-think"
         }
       ]
+    },
+    {
+      "date": "2026-12-17 05:07",
+      "slug": "ai-era-thinking-skills-and-learning",
+      "category": "AI活用",
+      "title": "AI時代の仕事と学び：人間の「考える力」とスキルはどう変わるのか",
+      "summary": "生成AIの急速な普及により、仕事やスキルのあり方が大きく変化しています。人間がプログラミングや実務から一歩離れてAIを活用する現代において、私たちが培うべき「考える力」や向き合い方について分かりやすく解説します。",
+      "takeaways": [
+        "AI時代の到来による仕事やスキルの構造的変化",
+        "若手育成や実務におけるAI活用のメリットと課題",
+        "人間が主体的に学び、思考を深めるためのアプローチ"
+      ],
+      "products": [],
+      "trend_analysis": "世の中では生成AIの急速な浸透に伴い、業務効率化のメリットが注目される一方で、人間のスキル低下や若手の育成機会の喪失といった構造的な課題に対する関心が高まっています。読者は単なる技術の凄さだけでなく、AI全盛の時代において人間がどのような能力を磨き、主体性を保ちながら働くべきかという実践的な指針を求めています。本記事では、こうした不安や疑問に寄り添い、技術の背景とこれからの向き合い方を温かみのあるトーンで解説しました。",
+      "referenced_sources": [
+        {
+          "source_name": "はてなブックマーク 総合人気",
+          "title": "コードを1行も書かず、レビューもAIに任せる。Rubyの父・まつもとゆきひろが自らを開発ループから外した理由 - エンジニアtype | 転職type",
+          "url": "https://type.jp/et/feature/32323/"
+        },
+        {
+          "source_name": "ITmedia ビジネスオンライン",
+          "title": "AIで若手の雇用が「19％減」　DeNAデザイン責任者が語る、生き残る人の条件",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/16/news060.html"
+        }
+      ]
     }
   ]
 }
