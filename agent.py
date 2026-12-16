@@ -7,6 +7,7 @@ import secrets
 import smtplib
 import string
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
@@ -257,17 +258,27 @@ def generate_article(
     【収集したニュース・世の中のトレンドデータ】
     {json.dumps(collected_data, ensure_ascii=False)}
     """
-
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=ArticleSchema,
-            temperature=0.6,
-        ),
-    )
-    return ArticleSchema.model_validate_json(response.text)
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
+    last_err = None
+    for model_name in models_to_try:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=ArticleSchema,
+                        temperature=0.6,
+                    ),
+                )
+                return ArticleSchema.model_validate_json(response.text)
+            except Exception as e:
+                last_err = e
+                print(f"[{model_name}] attempt {attempt + 1} failed: {e}")
+                time.sleep(5 * (attempt + 1))
+    raise last_err
+    
 
 
 def inject_toc_and_ids(raw_html: str) -> str:
